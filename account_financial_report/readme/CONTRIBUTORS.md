@@ -21,10 +21,11 @@
   - Sergio Teruel
   - Ernesto Tejeda
   - João Marques
-  - Alexandre D. D??az
-  - V??ctor Mart??nez
+  - Alexandre D. Díaz
+  - Víctor Martínez
   - Carolina Fernandez
   - Eduardo Ezerouali
+  - Adasat Torres
 - [Sygel](https://www.sygel.es):
   - Harald Panten
   - Valentin Vinagre

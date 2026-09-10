@@ -2,10 +2,6 @@
 <odoo>
     <template id="account_financial_report.html_container">
         <t t-call-assets="web.assets_backend" />
-        <link
-            href="/account_financial_report/static/src/css/report_html.css"
-            rel="stylesheet"
-        />
         <t t-set="body_classname" t-value="'container'" />
         <t t-call="web.report_layout">
             <t t-out="0" />
