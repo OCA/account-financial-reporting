@@ -100,6 +100,9 @@ Known issues / Roadmap
 - It would be nice to have in reports a column indicating the state of
   the entries when the option "All Entries" is selected in "Target
   Moves" field in a wizard
+- Add dynamic filters to the new view for each component to remove the
+  need for wizards. Ensure PDF and XLSX reports continue to have access
+  to the data they need.
 
 Changelog
 =========
@@ -172,10 +175,11 @@ Contributors
   - Sergio Teruel
   - Ernesto Tejeda
   - João Marques
-  - Alexandre D. D??az
-  - V??ctor Mart??nez
+  - Alexandre D. Díaz
+  - Víctor Martínez
   - Carolina Fernandez
   - Eduardo Ezerouali
+  - Adasat Torres
 
 - `Sygel <https://www.sygel.es>`__:
 
