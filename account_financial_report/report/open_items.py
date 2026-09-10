@@ -157,6 +157,7 @@ class OpenItemsReport(models.AbstractModel):
                     "date": move_line["date"],
                     "date_maturity": move_line["date_maturity"]
                     and move_line["date_maturity"].strftime("%d/%m/%Y"),
+                    "date_maturity_iso": move_line["date_maturity"],
                     "original": original,
                     "partner_id": partner.id or 0,
                     "partner_name": partner.name or "",
