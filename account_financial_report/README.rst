@@ -104,6 +104,14 @@ Known issues / Roadmap
 Changelog
 =========
 
+18.0.1.5.0 (2026-11-13)
+-----------------------
+
+- Trial Balance: "Show partner details" keeps every account and only
+  adds the balance of each partner below the receivable and payable
+  accounts, sorted by partner name. The amounts are read with a fixed
+  number of queries instead of one per account.
+
 11.0.2.5.0 (2019-04-26)
 -----------------------
 
@@ -176,6 +184,7 @@ Contributors
   - V??ctor Mart??nez
   - Carolina Fernandez
   - Eduardo Ezerouali
+  - Carlos Dauden
 
 - `Sygel <https://www.sygel.es>`__:
 
