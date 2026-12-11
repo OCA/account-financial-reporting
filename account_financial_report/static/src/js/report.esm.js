@@ -1,4 +1,5 @@
-import {useComponent, useEffect} from "@odoo/owl";
+import {useEffect} from "@odoo/owl";
+import {useService} from "@web/core/utils/hooks";
 
 function toTitleCase(str) {
     return str
@@ -9,7 +10,7 @@ function toTitleCase(str) {
         );
 }
 
-function enrich(component, targetElement, selector, isIFrame = false) {
+function enrich(action, targetElement, selector, isIFrame = false) {
     let doc = window.document;
     let contentDocument = targetElement;
 
@@ -39,7 +40,7 @@ function enrich(component, targetElement, selector, isIFrame = false) {
             wrapper.setAttribute("href", "#");
             wrapper.addEventListener("click", (ev) => {
                 ev.preventDefault();
-                component.env.services.action.doAction({
+                action.doAction({
                     type: "ir.actions.act_window",
                     res_model: element.getAttribute("res-model"),
                     domain: element.getAttribute("domain"),
@@ -57,16 +58,16 @@ function enrich(component, targetElement, selector, isIFrame = false) {
 }
 
 export function useEnrichWithActionLinks(ref, selector = null) {
-    const comp = useComponent();
+    const action = useService("action");
     useEffect(
         (element) => {
             // If we get an iframe, we need to wait until everything is loaded
             if (element.matches("iframe")) {
                 element.addEventListener("load", () =>
-                    enrich(comp, element, selector, true)
+                    enrich(action, element, selector, true)
                 );
             } else {
-                enrich(comp, element, selector);
+                enrich(action, element, selector);
             }
         },
         () => [ref.el]
