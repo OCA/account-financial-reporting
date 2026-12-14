@@ -109,7 +109,7 @@
         <field name="description">Current Year Unallocated Earnings</field>
         <field
             name="expression"
-        >subreport_pl.pl_to_report -balp[('account_type', 'like', 'equity_unaffected')]</field>
+        >-bale[('include_initial_balance', '=', False)] -balp[('account_type', 'like', 'equity_unaffected')]</field>
         <field name="auto_expand_accounts">false</field>
         <field name="style_id" ref="style_details_double_indent" />
         <field name="type">num</field>
