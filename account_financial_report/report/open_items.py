@@ -4,7 +4,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 import operator
-from datetime import date, datetime
+from datetime import datetime
 
 from odoo import _, api, models
 from odoo.tools import float_is_zero
@@ -79,36 +79,33 @@ class OpenItemsReport(models.AbstractModel):
         journals_ids = set()
         group_ids = set()
         partners_data = {}
-        if date_at_object < date.today():
-            (
-                acc_partial_rec,
+        (
+            acc_partial_rec,
+            debit_amount,
+            credit_amount,
+            debit_amount_currency,
+            credit_amount_currency,
+        ) = self._get_account_partial_reconciled(company_id, date_at_object)
+        if acc_partial_rec:
+            ml_ids = list(map(operator.itemgetter("id"), move_lines))
+            debit_ids = list(map(operator.itemgetter("debit_move_id"), acc_partial_rec))
+            credit_ids = list(
+                map(operator.itemgetter("credit_move_id"), acc_partial_rec)
+            )
+            move_lines = self._recalculate_move_lines(
+                move_lines,
+                debit_ids,
+                credit_ids,
                 debit_amount,
                 credit_amount,
+                ml_ids,
+                account_ids,
+                company_id,
+                partner_ids,
+                only_posted_moves,
                 debit_amount_currency,
                 credit_amount_currency,
-            ) = self._get_account_partial_reconciled(company_id, date_at_object)
-            if acc_partial_rec:
-                ml_ids = list(map(operator.itemgetter("id"), move_lines))
-                debit_ids = list(
-                    map(operator.itemgetter("debit_move_id"), acc_partial_rec)
-                )
-                credit_ids = list(
-                    map(operator.itemgetter("credit_move_id"), acc_partial_rec)
-                )
-                move_lines = self._recalculate_move_lines(
-                    move_lines,
-                    debit_ids,
-                    credit_ids,
-                    debit_amount,
-                    credit_amount,
-                    ml_ids,
-                    account_ids,
-                    company_id,
-                    partner_ids,
-                    only_posted_moves,
-                    debit_amount_currency,
-                    credit_amount_currency,
-                )
+            )
         move_lines = [
             move_line
             for move_line in move_lines
