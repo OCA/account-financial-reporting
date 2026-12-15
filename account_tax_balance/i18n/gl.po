@@ -6,207 +6,246 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_tax_balance
 #. odoo-python
 #: code:addons/account_tax_balance/wizard/open_tax_balances.py:0
+#, fuzzy
 msgid "%(name)s: %(target)s from %(from)s to %(to)s"
-msgstr ""
+msgstr "%(name)s: %(target)s desde %(from)s a %(to)s"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_search_balance
+#, fuzzy
 msgid "Account Tax"
-msgstr ""
+msgstr "Impostos de conta"
 
 #. module: account_tax_balance
 #: model:ir.model.fields.selection,name:account_tax_balance.selection__wizard_open_tax_balances__target_move__all
+#, fuzzy
 msgid "All Entries"
-msgstr ""
+msgstr "Todos os asentos"
 
 #. module: account_tax_balance
 #: model:ir.model.fields.selection,name:account_tax_balance.selection__wizard_open_tax_balances__target_move__posted
+#, fuzzy
 msgid "All Posted Entries"
-msgstr ""
+msgstr "Todos os asentos publicados"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__balance_regular
+#, fuzzy
 msgid "Balance"
-msgstr ""
+msgstr "Saldo"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__balance_refund
+#, fuzzy
 msgid "Balance Refund"
-msgstr ""
+msgstr "Cota de devolucións"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__base_balance_regular
+#, fuzzy
 msgid "Base Balance"
-msgstr ""
+msgstr "Total saldo"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__base_balance_refund
+#, fuzzy
 msgid "Base Balance Refund"
-msgstr ""
+msgstr "Base de devolucións"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_tree_balance
+#, fuzzy
 msgid "Base Total"
-msgstr ""
+msgstr "Base total"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__company_ids
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__date_range_id
+#, fuzzy
 msgid "Date Range"
-msgstr ""
+msgstr "Intervalo de datas"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_bank_statement_line__financial_type
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_move__financial_type
+#, fuzzy
 msgid "Financial Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_account_move_filter
+#, fuzzy
 msgid "Financial type"
-msgstr ""
+msgstr "Tipo financeiro"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__from_date
+#, fuzzy
 msgid "From Date"
-msgstr ""
+msgstr "Desde a data"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_search_balance
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__has_moves
+#, fuzzy
 msgid "Has balance in period"
-msgstr ""
+msgstr "Ten saldo no período"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_tax_balance
 #: model:ir.model,name:account_tax_balance.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_tax_balance
 #: model:ir.model,name:account_tax_balance.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_tax_balance
 #. odoo-python
 #: code:addons/account_tax_balance/models/account_move.py:0
+#, fuzzy
 msgid "Liquidity"
-msgstr ""
+msgstr "Liquidez"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
+#, fuzzy
 msgid "Open Taxes"
-msgstr ""
+msgstr "Ver impostos"
 
 #. module: account_tax_balance
 #. odoo-python
 #: code:addons/account_tax_balance/models/account_move.py:0
+#, fuzzy
 msgid "Other"
-msgstr ""
+msgstr "Outro"
 
 #. module: account_tax_balance
 #. odoo-python
 #: code:addons/account_tax_balance/models/account_move.py:0
+#, fuzzy
 msgid "Payable"
-msgstr ""
+msgstr "A pagar"
 
 #. module: account_tax_balance
 #. odoo-python
 #: code:addons/account_tax_balance/models/account_move.py:0
+#, fuzzy
 msgid "Payable refund"
-msgstr ""
+msgstr "Devolucións a pagar"
 
 #. module: account_tax_balance
 #. odoo-python
 #: code:addons/account_tax_balance/models/account_move.py:0
+#, fuzzy
 msgid "Receivable"
-msgstr ""
+msgstr "A cobrar"
 
 #. module: account_tax_balance
 #. odoo-python
 #: code:addons/account_tax_balance/models/account_move.py:0
+#, fuzzy
 msgid "Receivable refund"
-msgstr ""
+msgstr "Devolucións a cobrar"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_search_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_tree_balance
+#, fuzzy
 msgid "Short Name"
-msgstr ""
+msgstr "Nome curto"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__target_move
+#, fuzzy
 msgid "Target Moves"
-msgstr ""
+msgstr "Movementos destino"
 
 #. module: account_tax_balance
 #: model:ir.model,name:account_tax_balance.model_account_tax
+#, fuzzy
 msgid "Tax"
-msgstr ""
+msgstr "Imposto"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_search_balance
+#, fuzzy
 msgid "Tax Group"
-msgstr ""
+msgstr "Grupo de impostos"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_search_balance
+#, fuzzy
 msgid "Tax Scope"
-msgstr ""
+msgstr "Validez fiscal"
 
 #. module: account_tax_balance
 #: model:ir.actions.act_window,name:account_tax_balance.action_open_tax_balances
@@ -214,71 +253,85 @@ msgstr ""
 #: model:ir.ui.menu,name:account_tax_balance.menu_action_open_tax_balances
 #: model:ir.ui.menu,name:account_tax_balance.menu_tax_balances
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
+#, fuzzy
 msgid "Taxes Balance"
-msgstr ""
+msgstr "Balance de impostos"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__to_date
+#, fuzzy
 msgid "To Date"
-msgstr ""
+msgstr "Ata a data"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_tree_balance
+#, fuzzy
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__balance
+#, fuzzy
 msgid "Total Balance"
-msgstr ""
+msgstr "Saldo total"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__base_balance
+#, fuzzy
 msgid "Total Base Balance"
-msgstr ""
+msgstr "Total base impoñible"
 
 #. module: account_tax_balance
 #. odoo-python
 #: code:addons/account_tax_balance/models/account_tax.py:0
+#, fuzzy
 msgid "Unsupported search operator"
-msgstr ""
+msgstr "Operador de busca non compatible"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_tree_balance
+#, fuzzy
 msgid "View base lines"
-msgstr ""
+msgstr "Ver liñas de base impoñible"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_tree_balance
+#, fuzzy
 msgid "View base refund lines"
-msgstr ""
+msgstr "Ver liñas de base impoñible de devolucións"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_tree_balance
+#, fuzzy
 msgid "View base regular lines"
-msgstr ""
+msgstr "Ver liñas de base impoñible de operacións correntes"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_tree_balance
+#, fuzzy
 msgid "View tax lines"
-msgstr ""
+msgstr "Ver liñas de cota"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_tree_balance
+#, fuzzy
 msgid "View tax refund lines"
-msgstr ""
+msgstr "Ver liñas de cota de devolucións"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_tree_balance
+#, fuzzy
 msgid "View tax regular lines"
-msgstr ""
+msgstr "Ver liñas de cota de operacións correntes"
 
 #. module: account_tax_balance
 #: model:ir.model,name:account_tax_balance.model_wizard_open_tax_balances
+#, fuzzy
 msgid "Wizard Open Tax Balances"
-msgstr ""
+msgstr "Asistente de apertura do balance de impostos"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
+#, fuzzy
 msgid "or"
-msgstr ""
+msgstr "ou"
