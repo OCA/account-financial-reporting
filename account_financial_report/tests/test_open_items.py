@@ -3,8 +3,11 @@
 # Copyright 2024 Tecnativa - Carolina Fernandez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
+from datetime import timedelta
+
+from odoo import Command
 from odoo.fields import Date
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -69,3 +72,90 @@ class TestOpenItems(AccountTestInvoicingCommon):
         wizard.on_change_account_range()
         res = wizard._prepare_report_data()
         self.assertEqual(res["grouped_by"], wizard.grouped_by)
+
+    def _create_posted_move(
+        self, journal, move_date, partner, debit_acc, credit_acc, amount
+    ):
+        move = self.env["account.move"].create(
+            {
+                "journal_id": journal.id,
+                "date": move_date,
+                "line_ids": [
+                    Command.create(
+                        {
+                            "account_id": debit_acc.id,
+                            "partner_id": partner.id,
+                            "debit": amount,
+                            "credit": 0.0,
+                        }
+                    ),
+                    Command.create(
+                        {
+                            "account_id": credit_acc.id,
+                            "partner_id": partner.id,
+                            "debit": 0.0,
+                            "credit": amount,
+                        }
+                    ),
+                ],
+            }
+        )
+        move.action_post()
+        return move
+
+    def test_empty_account_ids_includes_all_reconcilable_accounts(self):
+        today = Date.today()
+        cutoff = today - timedelta(days=1)
+        company = self.company_data["company"]
+        receivable = self.company_data["default_account_receivable"]
+        payable = self.company_data["default_account_payable"]
+        revenue = self.company_data["default_account_revenue"]
+        expense = self.company_data["default_account_expense"]
+        misc_journal = self.company_data["default_journal_misc"]
+        partner = self.env["res.partner"].create({"name": "Optional Filter Partner"})
+
+        move_1 = self._create_posted_move(
+            misc_journal, today - timedelta(days=3), partner, receivable, revenue, 100.0
+        )
+        move_2 = self._create_posted_move(
+            misc_journal, today, partner, revenue, receivable, 100.0
+        )
+        self._create_posted_move(
+            misc_journal, today - timedelta(days=2), partner, expense, payable, 50.0
+        )
+        lines_to_reconcile = (move_1 | move_2).line_ids.filtered(
+            lambda line: line.account_id == receivable
+        )
+        lines_to_reconcile.reconcile()
+
+        for report_name in ("open_items", "aged_partner_balance"):
+            wizard_model_name = report_name.replace("_", ".") + ".report.wizard"
+            wizard_model = self.env[wizard_model_name]
+            self.assertFalse(wizard_model._fields["account_ids"].required)
+            with Form(wizard_model.with_company(company)) as wiz_form:
+                wiz_form.date_at = cutoff
+            wizard = wiz_form.save()
+            self.assertEqual(wizard.company_id, company)
+            self.assertFalse(wizard.account_ids)
+            wizard.partner_ids = partner
+            data = wizard._prepare_report_data()
+            data["date_at"] = Date.to_string(wizard.date_at)
+            report = self.env[f"report.account_financial_report.{report_name}"]
+            values = report._get_report_values(wizard.ids, data)
+            if report_name == "open_items":
+                self.assertEqual(
+                    set(values["accounts_data"]), {receivable.id, payable.id}
+                )
+                self.assertAlmostEqual(
+                    values["total_amount"][receivable.id]["residual"], 100.0
+                )
+                self.assertAlmostEqual(
+                    values["total_amount"][payable.id]["residual"], -50.0
+                )
+            else:
+                residuals = {
+                    acc["id"]: acc["residual"] for acc in values["aged_partner_balance"]
+                }
+                self.assertEqual(set(residuals), {receivable.id, payable.id})
+                self.assertAlmostEqual(residuals[receivable.id], 100.0)
+                self.assertAlmostEqual(residuals[payable.id], -50.0)
