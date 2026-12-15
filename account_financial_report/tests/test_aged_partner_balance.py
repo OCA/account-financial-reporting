@@ -1,7 +1,7 @@
 #  Copyright 2021 Simone Rubino - Agile Business Group
 #  License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 from odoo.tools import DEFAULT_SERVER_DATE_FORMAT, test_reports
 
 
@@ -122,3 +122,40 @@ class TestAgedPartnerBalance(TransactionCase):
             data=data,
         )
         self.assertTrue(result)
+
+    def test_report_without_account_ids(self):
+        """Check aged partner balance works when account_ids is left empty."""
+        self.assertFalse(self.wizard_model._fields["account_ids"].required)
+        with Form(self.wizard_model) as wiz_form:
+            wizard = wiz_form.save()
+        self.assertFalse(wizard.account_ids)
+        data = wizard._prepare_report_data()
+        data.update({"date_at": data["date_at"].strftime(DEFAULT_SERVER_DATE_FORMAT)})
+        result = test_reports.try_report(
+            self.env.cr,
+            self.env.uid,
+            "account_financial_report.aged_partner_balance",
+            wizard.ids,
+            data=data,
+        )
+        self.assertTrue(result)
+
+        abstract_report = self.env["report.account_financial_report.abstract_report"]
+        self.assertIn(
+            ("account_id.reconcile", "=", True),
+            abstract_report._get_move_lines_domain_not_reconciled(
+                self.env.company.id, [], [], True, False
+            ),
+        )
+        self.assertIn(
+            ("account_id.reconcile", "=", True),
+            abstract_report._get_new_move_lines_domain(
+                [1], [], self.env.company.id, [], True
+            ),
+        )
+        self.assertIn(
+            ("account_id", "in", [1]),
+            abstract_report._get_move_lines_domain_not_reconciled(
+                self.env.company.id, [1], [], True, False
+            ),
+        )
