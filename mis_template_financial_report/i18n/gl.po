@@ -6,112 +6,136 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mis_template_financial_report
 #: model:ir.model.fields,field_description:mis_template_financial_report.field_mis_report_instance__allow_horizontal
+#, fuzzy
 msgid "Allow Horizontal"
-msgstr ""
+msgstr "Permitir horizontal"
 
 #. module: mis_template_financial_report
 #: model:mis.report.kpi,description:mis_template_financial_report.kpi_assets
+#, fuzzy
 msgid "Assets"
-msgstr ""
+msgstr "Activos"
 
 #. module: mis_template_financial_report
 #: model:mis.report,name:mis_template_financial_report.report_bs
+#, fuzzy
 msgid "Balance Sheet"
-msgstr ""
+msgstr "Balance"
 
 #. module: mis_template_financial_report
 #: model:mis.report.kpi,description:mis_template_financial_report.kpi_current_unallocated
+#, fuzzy
 msgid "Current Year Unallocated Earnings"
-msgstr ""
+msgstr "Ganancias non asignadas do ano actual"
 
 #. module: mis_template_financial_report
 #: model:mis.report.kpi,description:mis_template_financial_report.kpi_equity
+#, fuzzy
 msgid "Equity"
-msgstr ""
+msgstr "Patrimonio neto"
 
 #. module: mis_template_financial_report
 #: model:ir.model.fields,field_description:mis_template_financial_report.field_mis_report_instance__horizontal
+#, fuzzy
 msgid "Horizontal"
-msgstr ""
+msgstr "Horizontal"
 
 #. module: mis_template_financial_report
 #: model:mis.report.kpi,description:mis_template_financial_report.kpi_liability
+#, fuzzy
 msgid "Liabilities"
-msgstr ""
+msgstr "Pasivos"
 
 #. module: mis_template_financial_report
 #: model:mis.report.kpi,description:mis_template_financial_report.kpi_liability_total
+#, fuzzy
 msgid "Liability + Equity"
-msgstr ""
+msgstr "Pasivo + Patrimonio neto"
 
 #. module: mis_template_financial_report
 #: model:mis.report.kpi,description:mis_template_financial_report.kpi_loss
+#, fuzzy
 msgid "Loss"
-msgstr ""
+msgstr "Perdas"
 
 #. module: mis_template_financial_report
 #: model:ir.model,name:mis_template_financial_report.model_mis_report_instance
+#, fuzzy
 msgid "MIS Report Instance"
-msgstr ""
+msgstr "Instancia de informe MIS"
 
 #. module: mis_template_financial_report
 #: model:ir.model,name:mis_template_financial_report.model_mis_report_kpi
+#, fuzzy
 msgid "MIS Report KPI"
-msgstr ""
+msgstr "KPI de informe MIS"
 
 #. module: mis_template_financial_report
 #: model:mis.report.kpi,description:mis_template_financial_report.kpi_previous_unallocated
+#, fuzzy
 msgid "Previous Year Unallocated Earnings"
-msgstr ""
+msgstr "Ganancias non asignadas do ano anterior"
 
 #. module: mis_template_financial_report
 #: model:mis.report.kpi,description:mis_template_financial_report.kpi_profit
+#, fuzzy
 msgid "Profit"
-msgstr ""
+msgstr "Beneficio"
 
 #. module: mis_template_financial_report
 #: model:mis.report,name:mis_template_financial_report.report_pl
+#, fuzzy
 msgid "Profit & Loss"
-msgstr ""
+msgstr "Perdas e ganancias"
 
 #. module: mis_template_financial_report
 #: model:mis.report.kpi,description:mis_template_financial_report.kpi_liability_pl_subreport
+#, fuzzy
 msgid "Profit / Loss"
-msgstr ""
+msgstr "Ganancias / Perdas"
 
 #. module: mis_template_financial_report
 #: model:mis.report.kpi,description:mis_template_financial_report.kpi_pl_to_report
+#, fuzzy
 msgid "Profit or loss to report"
-msgstr ""
+msgstr "Ganancias ou perdas a reportar"
 
 #. module: mis_template_financial_report
 #: model:ir.model.fields,field_description:mis_template_financial_report.field_mis_report_kpi__split_after
+#, fuzzy
 msgid "Split After"
-msgstr ""
+msgstr "Dividir despois"
 
 #. module: mis_template_financial_report
 #: model:ir.model.fields,help:mis_template_financial_report.field_mis_report_kpi__split_after
+#, fuzzy
 msgid ""
 "Split the table after this KPI. This allows displaying KPIs next to each "
 "other in non-comparison mode"
 msgstr ""
+"Dividir a táboa tras este KPI. Así se poden mostrar os KPI un xunto a outro "
+"en modo sen comparación"
 
 #. module: mis_template_financial_report
 #: model_terms:ir.ui.view,arch_db:mis_template_financial_report.mis_report_view_kpi_form
+#, fuzzy
 msgid "Splitting"
-msgstr ""
+msgstr "División"
 
 #. module: mis_template_financial_report
 #: model:mis.report.kpi,description:mis_template_financial_report.kpi_unallocated_total
+#, fuzzy
 msgid "Unallocated Earnings"
-msgstr ""
+msgstr "Ganancias non asignadas"
