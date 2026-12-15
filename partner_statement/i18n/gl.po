@@ -6,79 +6,98 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "1 - 30 Days"
-msgstr ""
+msgstr "1- 30 Días"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "1 Month"
-msgstr ""
+msgstr "1 mes"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "121 Days +"
-msgstr ""
+msgstr "+121 Días"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "2 Months"
-msgstr ""
+msgstr "2 Meses"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "3 Months"
-msgstr ""
+msgstr "3 Meses"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "31 - 60 Days"
-msgstr ""
+msgstr "31 - 60 Días"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "4 Months"
-msgstr ""
+msgstr "4 Meses"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "61 - 90 Days"
-msgstr ""
+msgstr "61 - 90 Días"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "91 - 120 Days"
-msgstr ""
+msgstr "91 - 120 Días"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.statement_common_view
+#, fuzzy
 msgid ""
 "<span class=\"o_form_label\">Aging details can be shown in the report, expressed in\n"
 "                        aging\n"
 "                        buckets, so the partner can review how much is open, due or overdue.\n"
 "                    </span>"
 msgstr ""
+"<span class=\"o_form_label\">Os detalles de antigüidade pódense mostrar no "
+"informe, \n"
+"expresados en tramos de antigüidade, \n"
+"para que o socio comercial poida revisar canto está pendente, a vencer ou "
+"vencido.\n"
+"</span>"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_statement_wizard_view
+#, fuzzy
 msgid ""
 "<span class=\"o_form_label\">The activity statement provides details of all activity on\n"
 "                    a partner's receivables and payables between two selected dates. This includes\n"
@@ -91,9 +110,22 @@ msgid ""
 "                <br/>\n"
 "                <br/>"
 msgstr ""
+"<span class=\"o_form_label\">O estado de actividade fornece os detalles de "
+"toda a actividade en\n"
+" as contas a cobrar e a pagar dun socio comercial entre dúas datas "
+"seleccionadas.\n"
+"Isto inclúe todas as facturas, rectificativas e pagamentos.\n"
+"Calquera saldo pendente con data anterior ao período do estado seleccionado "
+"aparecerá\n"
+" como saldo inicial na parte superior do estado.\n"
+"A lista amósase en orde cronolóxica e está dividida por moedas.\n"
+"</span>\n"
+"<br/>\n"
+"<br/>"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.detailed_activity_statement_wizard_view
+#, fuzzy
 msgid ""
 "<span class=\"o_form_label\">The detailed activity statement is an extension of the\n"
 "                    activity statement, and intends to explain the transactions\n"
@@ -103,9 +135,19 @@ msgid ""
 "                <br/>\n"
 "                <br/>"
 msgstr ""
+"<span class=\"o_form_label\">O estado de actividade detallado é unha "
+"extensión do estado de\n"
+"actividade e ten como obxectivo explicar as transaccións\n"
+" que tiveron lugar durante o período, \n"
+"fornecendo tamén unha sección de Saldo inicial e unha sección de Saldo "
+"final.\n"
+"</span>\n"
+"<br/>\n"
+"<br/>"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_statement_wizard_view
+#, fuzzy
 msgid ""
 "<span class=\"o_form_label\">The outstanding statement provides details of all partner's\n"
 "                    outstanding\n"
@@ -118,83 +160,105 @@ msgid ""
 "                <br/>\n"
 "                <br/>"
 msgstr ""
+"<span class=\"o_form_label\">O estado de saldos pendentes fornece os "
+"detalles de todas as contas a cobrar e a pagar pendentes dun socio comercial "
+"ata unha data determinada. \n"
+"Isto inclúe todas as facturas impagadas, os reembolsos non reclamados e os "
+"pagamentos pendentes. \n"
+"A lista amósase en orde cronolóxica e está dividida por moedas.\n"
+"\n"
+"</span>\n"
+"<br/>\n"
+"<br/>"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_statement_document
 #: model_terms:ir.ui.view,arch_db:partner_statement.detailed_activity_statement_document
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_statement_document
+#, fuzzy
 msgid "<strong>Date:</strong>"
-msgstr ""
+msgstr "<strong>Data:</strong>"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_statement_document
 #: model_terms:ir.ui.view,arch_db:partner_statement.detailed_activity_statement_document
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_statement_document
+#, fuzzy
 msgid "<strong>Partner Code:</strong>"
-msgstr ""
+msgstr "<strong>Código de cliente:</strong>"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_statement_document
 #: model_terms:ir.ui.view,arch_db:partner_statement.detailed_activity_statement_document
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_statement_document
+#, fuzzy
 msgid "<strong>Partner Name:</strong>"
-msgstr ""
+msgstr "<strong>Nome da empresa:</strong>"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_statement_document
 #: model_terms:ir.ui.view,arch_db:partner_statement.detailed_activity_statement_document
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_statement_document
+#, fuzzy
 msgid "<strong>The partner doesn't have due entries.</strong>"
-msgstr ""
+msgstr "<strong>Este cliente non ten asentos vencidos</strong>"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__account_type
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__account_type
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__account_type
 #: model:ir.model.fields,field_description:partner_statement.field_statement_common_wizard__account_type
+#, fuzzy
 msgid "Account Type"
-msgstr ""
+msgstr "Tipo de conta"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__excluded_accounts_selector
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__excluded_accounts_selector
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__excluded_accounts_selector
 #: model:ir.model.fields,field_description:partner_statement.field_statement_common_wizard__excluded_accounts_selector
+#, fuzzy
 msgid "Accounts to exclude"
-msgstr ""
+msgstr "Contas a excluír"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/activity_statement_xlsx.py:0
 #: model:ir.actions.report,name:partner_statement.action_print_activity_statement
 #: model:ir.actions.report,name:partner_statement.action_print_activity_statement_html
+#, fuzzy
 msgid "Activity Statement"
-msgstr ""
+msgstr "Estado de actividade"
 
 #. module: partner_statement
 #: model:ir.model,name:partner_statement.model_activity_statement_wizard
+#, fuzzy
 msgid "Activity Statement Wizard"
-msgstr ""
+msgstr "Asistente do estado de actividade"
 
 #. module: partner_statement
 #: model:ir.model,name:partner_statement.model_report_p_s_report_activity_statement_xlsx
+#, fuzzy
 msgid "Activity Statement XLSL Report"
-msgstr ""
+msgstr "Informe XLSL do estado de actividade"
 
 #. module: partner_statement
 #: model:ir.actions.report,name:partner_statement.action_print_activity_statement_xlsx
+#, fuzzy
 msgid "Activity Statement XLSX"
-msgstr ""
+msgstr "Estado de actividade XLSX"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.res_config_settings_view_form
+#, fuzzy
 msgid "Activity Statements"
-msgstr ""
+msgstr "Declaracións de actividade"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.res_config_settings_view_form
+#, fuzzy
 msgid "Activity Statements show all transactions between two dates."
-msgstr ""
+msgstr "O estado da conta amosa todas as operacións entre dúas datas."
 
 #. module: partner_statement
 #: model:ir.model.fields.selection,name:partner_statement.selection__activity_statement_wizard__aging_type__days
@@ -202,8 +266,9 @@ msgstr ""
 #: model:ir.model.fields.selection,name:partner_statement.selection__outstanding_statement_wizard__aging_type__days
 #: model:ir.model.fields.selection,name:partner_statement.selection__res_config_settings__default_aging_type__days
 #: model:ir.model.fields.selection,name:partner_statement.selection__statement_common_wizard__aging_type__days
+#, fuzzy
 msgid "Age by Days"
-msgstr ""
+msgstr "Antigüidade en días"
 
 #. module: partner_statement
 #: model:ir.model.fields.selection,name:partner_statement.selection__activity_statement_wizard__aging_type__months
@@ -211,8 +276,9 @@ msgstr ""
 #: model:ir.model.fields.selection,name:partner_statement.selection__outstanding_statement_wizard__aging_type__months
 #: model:ir.model.fields.selection,name:partner_statement.selection__res_config_settings__default_aging_type__months
 #: model:ir.model.fields.selection,name:partner_statement.selection__statement_common_wizard__aging_type__months
+#, fuzzy
 msgid "Age by Months"
-msgstr ""
+msgstr "Antigüidade en meses"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__aging_type
@@ -220,80 +286,92 @@ msgstr ""
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__aging_type
 #: model:ir.model.fields,field_description:partner_statement.field_res_config_settings__default_aging_type
 #: model:ir.model.fields,field_description:partner_statement.field_statement_common_wizard__aging_type
+#, fuzzy
 msgid "Aging Method"
-msgstr ""
+msgstr "Tipo de antigüidade"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common_xlsx.py:0
+#, fuzzy
 msgid "Aging Report at %(end)s in %(currency)s"
-msgstr ""
+msgstr "Informe de antigüidade ao %(end)s en %(currency)s"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "Aging Report at %(ending_date)s in %(currency)s"
-msgstr ""
+msgstr "Informe de antigüidade ao %(ending_date)s en %(currency)s"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/activity_statement_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_balance
+#, fuzzy
 msgid "Applied Amount"
-msgstr ""
+msgstr "Importe aplicado"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/detailed_activity_statement_xlsx.py:0
 #: code:addons/partner_statement/report/outstanding_statement_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_balance
+#, fuzzy
 msgid "Balance"
-msgstr ""
+msgstr "Saldo"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/activity_statement_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_balance
+#, fuzzy
 msgid "Balance Forward"
-msgstr ""
+msgstr "Saldo arrastrado"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.statement_common_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__company_id
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__company_id
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__company_id
 #: model:ir.model.fields,field_description:partner_statement.field_statement_common_wizard__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: partner_statement
 #: model:ir.model,name:partner_statement.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__create_uid
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__create_uid
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__create_date
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__create_date
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "Current"
-msgstr ""
+msgstr "Actual"
 
 #. module: partner_statement
 #. odoo-python
@@ -302,28 +380,32 @@ msgstr ""
 #: code:addons/partner_statement/report/outstanding_statement_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_balance
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_balance
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__date_end
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__date_end
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__date_end
 #: model:ir.model.fields,field_description:partner_statement.field_statement_common_wizard__date_end
+#, fuzzy
 msgid "Date End"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__date_start
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__date_start
+#, fuzzy
 msgid "Date Start"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common_xlsx.py:0
+#, fuzzy
 msgid "Date:"
-msgstr ""
+msgstr "Data:"
 
 #. module: partner_statement
 #. odoo-python
@@ -332,80 +414,95 @@ msgstr ""
 #: code:addons/partner_statement/report/outstanding_statement_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_balance
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_balance
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/detailed_activity_statement_xlsx.py:0
 #: model:ir.actions.report,name:partner_statement.action_print_detailed_activity_statement
 #: model:ir.actions.report,name:partner_statement.action_print_detailed_activity_statement_html
+#, fuzzy
 msgid "Detailed Activity Statement"
-msgstr ""
+msgstr "Declaración detallada de actividades"
 
 #. module: partner_statement
 #: model:ir.model,name:partner_statement.model_detailed_activity_statement_wizard
+#, fuzzy
 msgid "Detailed Activity Statement Wizard"
-msgstr ""
+msgstr "Asistente para a declaración detallada de actividades"
 
 #. module: partner_statement
 #: model:ir.model,name:partner_statement.model_report_p_s_report_detailed_activity_statement_xlsx
+#, fuzzy
 msgid "Detailed Activity Statement XLSL Report"
-msgstr ""
+msgstr "Informe XLSL detallado da declaración de actividades"
 
 #. module: partner_statement
 #: model:ir.actions.report,name:partner_statement.action_print_detailed_activity_statement_xlsx
+#, fuzzy
 msgid "Detailed Activity Statement XLSX"
-msgstr ""
+msgstr "Declaración detallada de actividades XLSX"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/activity_statement.py:0
+#, fuzzy
 msgid ""
 "Detailed Statement between %(starting_date)s and %(ending_date)s in "
 "%(currency)s"
 msgstr ""
+"Estado detallado entre %(starting_date)s e %(ending_date)s en %(currency)s"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/activity_statement.py:0
+#, fuzzy
 msgid ""
 "Detailed Supplier Statement between %(starting_date)s and %(ending_date)s in"
 " %(currency)s"
 msgstr ""
+"Estado detallado do provedor entre %(starting_date)s e %(ending_date)s en %"
+"(currency)s"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__display_name
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__display_name
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__filter_partners_non_due
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__filter_partners_non_due
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__filter_partners_non_due
 #: model:ir.model.fields,field_description:partner_statement.field_statement_common_wizard__filter_partners_non_due
+#, fuzzy
 msgid "Don't show partners with no due entries"
-msgstr ""
+msgstr "Non amosar clientes sen asentos vencidos"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/detailed_activity_statement_xlsx.py:0
 #: code:addons/partner_statement/report/outstanding_statement_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_balance
+#, fuzzy
 msgid "Due Date"
-msgstr ""
+msgstr "Data de vencemento"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_res_config_settings__group_activity_statement
+#, fuzzy
 msgid "Enable OCA Activity & Detailed Activity Statements"
-msgstr ""
+msgstr "Activar a actividade de OCA e as declaracións detalladas de actividade"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_res_config_settings__group_outstanding_statement
+#, fuzzy
 msgid "Enable OCA Outstanding Statements"
-msgstr ""
+msgstr "Activar os informes de pendentes de OCA"
 
 #. module: partner_statement
 #. odoo-python
@@ -413,14 +510,16 @@ msgstr ""
 #: code:addons/partner_statement/report/report_statement_common_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_balance
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_balance
+#, fuzzy
 msgid "Ending Balance"
-msgstr ""
+msgstr "Saldo final"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/detailed_activity_statement.py:0
+#, fuzzy
 msgid "Ending Balance up to %(ending_date)s in %(currency)s"
-msgstr ""
+msgstr "Saldo final ata o %(ending_date)s en %(currency)s"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__filter_negative_balances
@@ -428,73 +527,84 @@ msgstr ""
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__filter_negative_balances
 #: model:ir.model.fields,field_description:partner_statement.field_res_config_settings__default_filter_negative_balances
 #: model:ir.model.fields,field_description:partner_statement.field_statement_common_wizard__filter_negative_balances
+#, fuzzy
 msgid "Exclude Negative Balances"
-msgstr ""
+msgstr "Excluír saldos negativos"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_res_config_settings__default_filter_partners_non_due
+#, fuzzy
 msgid "Exclude partners with no due entries"
-msgstr ""
+msgstr "Excluír clientes sen asentos vencidos"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.statement_common_view
+#, fuzzy
 msgid "Export PDF"
-msgstr ""
+msgstr "Exportar a PDF"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.statement_common_view
+#, fuzzy
 msgid "Export XLSX"
-msgstr ""
+msgstr "Exportar a XLSX"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__id
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__id
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/detailed_activity_statement_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_balance
+#, fuzzy
 msgid "Initial Balance"
-msgstr ""
+msgstr "Saldo inicial"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__write_uid
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__write_uid
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__write_date
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__write_date
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__name
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__name
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__name
 #: model:ir.model.fields,field_description:partner_statement.field_statement_common_wizard__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__number_partner_ids
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__number_partner_ids
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__number_partner_ids
 #: model:ir.model.fields,field_description:partner_statement.field_statement_common_wizard__number_partner_ids
+#, fuzzy
 msgid "Number Partner"
-msgstr ""
+msgstr "Número de cliente"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "Older"
-msgstr ""
+msgstr "Máis antigo"
 
 #. module: partner_statement
 #. odoo-python
@@ -503,23 +613,26 @@ msgstr ""
 #: code:addons/partner_statement/report/outstanding_statement_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_balance
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_balance
+#, fuzzy
 msgid "Open Amount"
-msgstr ""
+msgstr "Importe pendente"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/detailed_activity_statement_xlsx.py:0
 #: code:addons/partner_statement/report/outstanding_statement_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_balance
+#, fuzzy
 msgid "Original"
-msgstr ""
+msgstr "Orixinal"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/activity_statement_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_balance
+#, fuzzy
 msgid "Original Amount"
-msgstr ""
+msgstr "Importe orixinal"
 
 #. module: partner_statement
 #. odoo-python
@@ -527,108 +640,127 @@ msgstr ""
 #: model:ir.actions.report,name:partner_statement.action_print_outstanding_statement
 #: model:ir.actions.report,name:partner_statement.action_print_outstanding_statement_html
 #: model_terms:ir.ui.view,arch_db:partner_statement.res_config_settings_view_form
+#, fuzzy
 msgid "Outstanding Statement"
-msgstr ""
+msgstr "Estado de pendentes"
 
 #. module: partner_statement
 #: model:ir.model,name:partner_statement.model_outstanding_statement_wizard
+#, fuzzy
 msgid "Outstanding Statement Wizard"
-msgstr ""
+msgstr "Asistente do estado de pendentes"
 
 #. module: partner_statement
 #: model:ir.model,name:partner_statement.model_report_p_s_report_outstanding_statement_xlsx
+#, fuzzy
 msgid "Outstanding Statement XLSL Report"
-msgstr ""
+msgstr "Informe XLSL de extractos pendentes"
 
 #. module: partner_statement
 #: model:ir.actions.report,name:partner_statement.action_print_outstanding_statement_xlsx
+#, fuzzy
 msgid "Outstanding Statement XLSX"
-msgstr ""
+msgstr "Estado de pendentes XLSX"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.res_config_settings_view_form
+#, fuzzy
 msgid "Outstanding Statements show all transactions up to a date."
-msgstr ""
+msgstr "Os pendentes da conta amosan todas as transaccións ata unha data."
 
 #. module: partner_statement
 #: model:ir.actions.act_window,name:partner_statement.activity_statement_wizard_action
 #: model:ir.model,name:partner_statement.model_report_partner_statement_activity_statement
+#, fuzzy
 msgid "Partner Activity Statement"
-msgstr ""
+msgstr "Estado da conta do cliente"
 
 #. module: partner_statement
 #: model:ir.actions.act_window,name:partner_statement.detailed_activity_statement_wizard_action
 #: model:ir.model,name:partner_statement.model_report_partner_statement_detailed_activity_statement
+#, fuzzy
 msgid "Partner Detailed Activity Statement"
-msgstr ""
+msgstr "Declaración detallada de actividades dos socios"
 
 #. module: partner_statement
 #: model:ir.actions.act_window,name:partner_statement.outstanding_statement_wizard_action
 #: model:ir.model,name:partner_statement.model_report_partner_statement_outstanding_statement
+#, fuzzy
 msgid "Partner Outstanding Statement"
-msgstr ""
+msgstr "Estado dos pendentes da conta do cliente"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.res_config_settings_view_form
+#, fuzzy
 msgid "Partner Statements"
-msgstr ""
+msgstr "Declaracións dos socios"
 
 #. module: partner_statement
 #: model:ir.model.fields.selection,name:partner_statement.selection__activity_statement_wizard__account_type__liability_payable
 #: model:ir.model.fields.selection,name:partner_statement.selection__detailed_activity_statement_wizard__account_type__liability_payable
 #: model:ir.model.fields.selection,name:partner_statement.selection__outstanding_statement_wizard__account_type__liability_payable
 #: model:ir.model.fields.selection,name:partner_statement.selection__statement_common_wizard__account_type__liability_payable
+#, fuzzy
 msgid "Payable"
-msgstr ""
+msgstr "A pagar"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/activity_statement.py:0
+#, fuzzy
 msgid "Payment"
-msgstr ""
+msgstr "Pagamento"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.res_config_settings_view_form
+#, fuzzy
 msgid "Please set defaults under Activity Statements."
-msgstr ""
+msgstr "Por favor, estableza os valores predeterminados nos estados da conta."
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/detailed_activity_statement.py:0
+#, fuzzy
 msgid "Prior Balance up to %(ending_date)s in %(currency)s"
-msgstr ""
+msgstr "Saldo anterior ata o %(ending_date)s en %(currency)s"
 
 #. module: partner_statement
 #: model:ir.model.fields.selection,name:partner_statement.selection__activity_statement_wizard__account_type__asset_receivable
 #: model:ir.model.fields.selection,name:partner_statement.selection__detailed_activity_statement_wizard__account_type__asset_receivable
 #: model:ir.model.fields.selection,name:partner_statement.selection__outstanding_statement_wizard__account_type__asset_receivable
 #: model:ir.model.fields.selection,name:partner_statement.selection__statement_common_wizard__account_type__asset_receivable
+#, fuzzy
 msgid "Receivable"
-msgstr ""
+msgstr "A cobrar"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/activity_statement_xlsx.py:0
 #: code:addons/partner_statement/report/detailed_activity_statement_xlsx.py:0
 #: code:addons/partner_statement/report/outstanding_statement_xlsx.py:0
+#, fuzzy
 msgid "Reference Number"
-msgstr ""
+msgstr "Número de referencia"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_balance
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_balance
+#, fuzzy
 msgid "Reference number"
-msgstr ""
+msgstr "Número de referencia"
 
 #. module: partner_statement
 #: model:ir.model.fields,help:partner_statement.field_activity_statement_wizard__excluded_accounts_selector
 #: model:ir.model.fields,help:partner_statement.field_detailed_activity_statement_wizard__excluded_accounts_selector
 #: model:ir.model.fields,help:partner_statement.field_outstanding_statement_wizard__excluded_accounts_selector
 #: model:ir.model.fields,help:partner_statement.field_statement_common_wizard__excluded_accounts_selector
+#, fuzzy
 msgid ""
 "Select account codes to be excluded with a comma-separated list of "
 "expressions like 70%."
 msgstr ""
+"Seleccione os códigos de conta que desexa excluír mediante unha lista "
+"separada por comas de expresións como 70%."
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__show_aging_buckets
@@ -636,137 +768,161 @@ msgstr ""
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__show_aging_buckets
 #: model:ir.model.fields,field_description:partner_statement.field_res_config_settings__default_show_aging_buckets
 #: model:ir.model.fields,field_description:partner_statement.field_statement_common_wizard__show_aging_buckets
+#, fuzzy
 msgid "Show Aging Buckets"
-msgstr ""
+msgstr "Amosar rangos de antigüidade"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__show_balance
+#, fuzzy
 msgid "Show Balance column"
-msgstr ""
+msgstr "Amosar a columna Saldo"
 
 #. module: partner_statement
 #: model:ir.model.fields,field_description:partner_statement.field_activity_statement_wizard__show_only_overdue
 #: model:ir.model.fields,field_description:partner_statement.field_detailed_activity_statement_wizard__show_only_overdue
 #: model:ir.model.fields,field_description:partner_statement.field_outstanding_statement_wizard__show_only_overdue
 #: model:ir.model.fields,field_description:partner_statement.field_statement_common_wizard__show_only_overdue
+#, fuzzy
 msgid "Show Only Overdue"
-msgstr ""
+msgstr "Mostrar só vencidos"
 
 #. module: partner_statement
 #: model:ir.model.fields,help:partner_statement.field_activity_statement_wizard__show_only_overdue
 #: model:ir.model.fields,help:partner_statement.field_detailed_activity_statement_wizard__show_only_overdue
 #: model:ir.model.fields,help:partner_statement.field_outstanding_statement_wizard__show_only_overdue
 #: model:ir.model.fields,help:partner_statement.field_statement_common_wizard__show_only_overdue
+#, fuzzy
 msgid "Show only lines due before the selected date"
-msgstr ""
+msgstr "Mostrar só as liñas con vencemento anterior á data seleccionada"
 
 #. module: partner_statement
 #: model:ir.model,name:partner_statement.model_report_p_s_report_statement_common_xlsx
+#, fuzzy
 msgid "Statement Common XLSX Report"
-msgstr ""
+msgstr "Informe XLSX de estado común"
 
 #. module: partner_statement
 #: model:ir.model,name:partner_statement.model_statement_common
+#, fuzzy
 msgid "Statement Reports Common"
-msgstr ""
+msgstr "Informe de estado da conta"
 
 #. module: partner_statement
 #: model:ir.model,name:partner_statement.model_statement_common_wizard
+#, fuzzy
 msgid "Statement Reports Common Wizard"
-msgstr ""
+msgstr "Asistente para Informe de estado da conta"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/activity_statement.py:0
+#, fuzzy
 msgid ""
 "Statement between %(starting_date)s and %(ending_date)s in %(currency)s"
-msgstr ""
+msgstr "Estado entre %(starting_date)s e %(ending_date)s en %(currency)s"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common_xlsx.py:0
+#, fuzzy
 msgid "Statement from:"
-msgstr ""
+msgstr "Estado desde:"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.activity_statement_document
 #: model_terms:ir.ui.view,arch_db:partner_statement.detailed_activity_statement_document
 #: model_terms:ir.ui.view,arch_db:partner_statement.outstanding_statement_document
+#, fuzzy
 msgid "Statement of Account"
-msgstr ""
+msgstr "Estado da conta"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common_xlsx.py:0
+#, fuzzy
 msgid "Statement of Account from %s"
-msgstr ""
+msgstr "Estado da conta desde %s"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common_xlsx.py:0
+#, fuzzy
 msgid "Statement to:"
-msgstr ""
+msgstr "Estado ata:"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/outstanding_statement.py:0
+#, fuzzy
 msgid "Statement up to %(ending_date)s in %(currency)s"
-msgstr ""
+msgstr "Estado ata o %(ending_date)s en %(currency)s"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/detailed_activity_statement.py:0
+#, fuzzy
 msgid "Supplier Ending Balance up to %(ending_date)s in %(currency)s"
-msgstr ""
+msgstr "Saldo final do provedor ata o %(ending_date)s en %(currency)s"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/detailed_activity_statement.py:0
+#, fuzzy
 msgid "Supplier Prior Balance up to %(ending_date)s in %(currency)s"
-msgstr ""
+msgstr "Saldo inicial do provedor ata o %(ending_date)s en %(currency)s"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/activity_statement.py:0
+#, fuzzy
 msgid ""
 "Supplier Statement between %(starting_date)s and %(ending_date)s in "
 "%(currency)s"
 msgstr ""
+"Estado do provedor entre %(starting_date)s e %(ending_date)s en %(currency)s"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/outstanding_statement.py:0
+#, fuzzy
 msgid "Supplier Statement up to %(ending_date)s in %(currency)s"
-msgstr ""
+msgstr "Estado do provedor ata o %(ending_date)s en %(currency)s"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common.py:0
+#, fuzzy
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. module: partner_statement
 #: model:res.groups,name:partner_statement.group_activity_statement
+#, fuzzy
 msgid "Use activity statements"
-msgstr ""
+msgstr "Usar estado da conta"
 
 #. module: partner_statement
 #: model:res.groups,name:partner_statement.group_outstanding_statement
+#, fuzzy
 msgid "Use outstanding statements"
-msgstr ""
+msgstr "Usar pendentes no estado da conta"
 
 #. module: partner_statement
 #. odoo-python
 #: code:addons/partner_statement/report/report_statement_common_xlsx.py:0
+#, fuzzy
 msgid "VAT:"
-msgstr ""
+msgstr "NIF:"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.statement_common_view
+#, fuzzy
 msgid "View"
-msgstr ""
+msgstr "Vista"
 
 #. module: partner_statement
 #: model_terms:ir.ui.view,arch_db:partner_statement.statement_common_view
+#, fuzzy
 msgid "or"
-msgstr ""
+msgstr "ou"
