@@ -6,211 +6,247 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Account"
-msgstr ""
+msgstr "Conta"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Am. Currency"
-msgstr ""
+msgstr "Im. moeda"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Balance"
-msgstr ""
+msgstr "Saldo"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Comp. Curr."
-msgstr ""
+msgstr "Calc. div."
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Credit"
-msgstr ""
+msgstr "Haber"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Curr."
-msgstr ""
+msgstr "Div."
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Debit"
-msgstr ""
+msgstr "Debe"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Effective Date"
-msgstr ""
+msgstr "Data efectiva"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Entry"
-msgstr ""
+msgstr "Asento"
 
 #. module: account_move_line_report_xls
 #: model:ir.actions.report,name:account_move_line_report_xls.action_account_move_line_xlsx
+#, fuzzy
 msgid "Export Selected Lines"
-msgstr ""
+msgstr "Exportar liñas seleccionadas"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Id"
-msgstr ""
+msgstr "Id"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Invoice"
-msgstr ""
+msgstr "Factura"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: account_move_line_report_xls
 #: model:ir.model,name:account_move_line_report_xls.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Journal Items"
-msgstr ""
+msgstr "Apuntes contables"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Lit."
-msgstr ""
+msgstr "Il."
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Matched Credits"
-msgstr ""
+msgstr "Créditos conciliados"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Matched Debits"
-msgstr ""
+msgstr "Débitos conciliados"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Maturity Date"
-msgstr ""
+msgstr "Data de vencemento"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Notes"
-msgstr ""
+msgstr "Notas"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Partner Reference"
-msgstr ""
+msgstr "Referencia do socio"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Product Reference"
-msgstr ""
+msgstr "Referencia do produto"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Qty"
-msgstr ""
+msgstr "Ctd."
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Rec."
-msgstr ""
+msgstr "Núm."
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Reconcile Amount"
-msgstr ""
+msgstr "Conciliar importe"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Reference"
-msgstr ""
+msgstr "Referencia"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Res. Am. in Curr."
-msgstr ""
+msgstr "Imp. res. div."
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Residual Amount"
-msgstr ""
+msgstr "Importe residual"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Statement"
-msgstr ""
+msgstr "Extracto"
 
 #. module: account_move_line_report_xls
 #. odoo-python
 #: code:addons/account_move_line_report_xls/report/account_move_line_xlsx.py:0
+#, fuzzy
 msgid "Unit of Measure"
-msgstr ""
+msgstr "Unidade de medida"
 
 #. module: account_move_line_report_xls
 #: model:ir.model,name:account_move_line_report_xls.model_report_account_move_line_report_xls_account_move_line_xlsx
+#, fuzzy
 msgid "XLSX report for account move lines."
-msgstr ""
+msgstr "Informe XLSX para liñas de asentos contables."
