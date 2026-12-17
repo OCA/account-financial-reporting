@@ -525,9 +525,8 @@
                     <div class="act_as_cell">
                         <t t-if="line['rec_id']">
                             <span
-                                t-att-res-id="line['rec_id']"
-                                res-model="account.full.reconcile"
-                                view-type="form"
+                                t-att-domain="[('full_reconcile_id', '=', line['rec_id'])]"
+                                res-model="account.move.line"
                             >
                                 <t t-out="line['rec_name']" />
                             </span>
