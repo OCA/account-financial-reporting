@@ -23,9 +23,24 @@ class JournalLedgerXslx(models.AbstractModel):
 
     def _get_report_columns(self, report):
         columns = [
-            {"header": self.env._("Entry"), "field": "entry", "width": 18},
-            {"header": self.env._("Date"), "field": "date", "width": 11},
-            {"header": self.env._("Account"), "field": "account_code", "width": 9},
+            {
+                "header": self.env._("Entry"),
+                "field": "entry",
+                "width": 18,
+                "expression_label": "entry",
+            },
+            {
+                "header": self.env._("Date"),
+                "field": "date",
+                "width": 11,
+                "expression_label": "date",
+            },
+            {
+                "header": self.env._("Account"),
+                "field": "account_code",
+                "width": 9,
+                "expression_label": "account_code",
+            },
         ]
 
         if report.with_auto_sequence:
@@ -35,6 +50,7 @@ class JournalLedgerXslx(models.AbstractModel):
                     "header": self.env._("Sequence"),
                     "field": "auto_sequence",
                     "width": 10,
+                    "expression_label": "sequence",
                 },
             )
 
@@ -44,24 +60,42 @@ class JournalLedgerXslx(models.AbstractModel):
                     "header": self.env._("Account Name"),
                     "field": "account_name",
                     "width": 15,
+                    "expression_label": "account_name",
                 }
             )
 
         columns += [
-            {"header": self.env._("Partner"), "field": "partner", "width": 25},
-            {"header": self.env._("Ref - Label"), "field": "label", "width": 40},
-            {"header": self.env._("Taxes"), "field": "taxes_description", "width": 11},
+            {
+                "header": self.env._("Partner"),
+                "field": "partner",
+                "width": 25,
+                "expression_label": "partner",
+            },
+            {
+                "header": self.env._("Ref - Label"),
+                "field": "label",
+                "width": 40,
+                "expression_label": "label",
+            },
+            {
+                "header": self.env._("Taxes"),
+                "field": "taxes_description",
+                "width": 11,
+                "expression_label": "taxes",
+            },
             {
                 "header": self.env._("Debit"),
                 "field": "debit",
                 "type": "amount",
                 "width": 14,
+                "expression_label": "debit",
             },
             {
                 "header": self.env._("Credit"),
                 "field": "credit",
                 "type": "amount",
                 "width": 14,
+                "expression_label": "credit",
             },
         ]
 
@@ -72,12 +106,14 @@ class JournalLedgerXslx(models.AbstractModel):
                     "field": "currency_name",
                     "width": 14,
                     "type": "currency_name",
+                    "expression_label": "foreign_currency",
                 },
                 {
                     "header": self.env._("Amount Currency"),
                     "field": "amount_currency",
                     "type": "amount",
                     "width": 18,
+                    "expression_label": "foreign_currency",
                 },
             ]
 

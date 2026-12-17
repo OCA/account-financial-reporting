@@ -7,3 +7,6 @@
 - Add dynamic filters to the new view for each component to remove 
   the need for wizards. Ensure PDF and XLSX reports continue to 
   have access to the data they need.
+- Adapt reports so that the order of the columns displayed is dynamic
+- Remove duplicated options to show columns (it has not been made in a
+  stable version so as not to generate confusion in users)

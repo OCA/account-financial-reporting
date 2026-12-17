@@ -26,6 +26,7 @@
   - Carolina Fernandez
   - Eduardo Ezerouali
   - Adasat Torres
+  - Carlos Dauden
 - [Sygel](https://www.sygel.es):
   - Harald Panten
   - Valentin Vinagre
