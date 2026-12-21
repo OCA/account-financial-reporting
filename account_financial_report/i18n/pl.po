@@ -1121,6 +1121,12 @@ msgid "Journal Item"
 msgstr "Pozycja zapisu"
 
 #. module: account_financial_report
+#. odoo-javascript
+#: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportLines/accountReportLines.esm.js:0
+msgid "Journal Items"
+msgstr "Pozycje dziennika"
+
+#. module: account_financial_report
 #: model:ir.model.fields,field_description:account_financial_report.field_general_ledger_report_wizard__domain
 msgid "Journal Items Domain"
 msgstr "Domena pozycji zapisów"
@@ -1526,6 +1532,12 @@ msgid ""
 msgstr ""
 "Ref. -\n"
 "                    Etykieta"
+
+#. module: account_financial_report
+#. odoo-javascript
+#: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportLines/accountReportLines.esm.js:0
+msgid "Record"
+msgstr "Rekord"
 
 #. module: account_financial_report
 #. odoo-python

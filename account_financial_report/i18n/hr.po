@@ -1103,6 +1103,12 @@ msgid "Journal Item"
 msgstr "Stavka dnevnika"
 
 #. module: account_financial_report
+#. odoo-javascript
+#: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportLines/accountReportLines.esm.js:0
+msgid "Journal Items"
+msgstr "Stavke dnevnika"
+
+#. module: account_financial_report
 #: model:ir.model.fields,field_description:account_financial_report.field_general_ledger_report_wizard__domain
 msgid "Journal Items Domain"
 msgstr "Domena stavaka dnevnika"
@@ -1219,8 +1225,10 @@ msgid "Missing Partner"
 msgstr ""
 
 #. module: account_financial_report
+#. odoo-javascript
 #. odoo-python
 #: code:addons/account_financial_report/report/open_items.py:0
+#: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
 msgid "Missing Salesperson"
 msgstr ""
 
@@ -1502,6 +1510,12 @@ msgid ""
 "Ref -\n"
 "                    Label"
 msgstr ""
+
+#. module: account_financial_report
+#. odoo-javascript
+#: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportLines/accountReportLines.esm.js:0
+msgid "Record"
+msgstr "Zapis"
 
 #. module: account_financial_report
 #. odoo-python
@@ -2040,3 +2054,10 @@ msgstr "??irina: 8.11%;"
 #, python-format
 #~ msgid "Age ??? 90 d."
 #~ msgstr "Dosp. ??? 90 d."
+
+
+#. module: account_financial_report
+#. odoo-javascript
+#: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
+msgid "Salesperson ending balance"
+msgstr ""

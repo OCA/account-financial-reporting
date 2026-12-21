@@ -1120,6 +1120,12 @@ msgid "Journal Item"
 msgstr "Yevmiye Kalemi"
 
 #. module: account_financial_report
+#. odoo-javascript
+#: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportLines/accountReportLines.esm.js:0
+msgid "Journal Items"
+msgstr "Yevmiye Kalemleri"
+
+#. module: account_financial_report
 #: model:ir.model.fields,field_description:account_financial_report.field_general_ledger_report_wizard__domain
 msgid "Journal Items Domain"
 msgstr "Yevmiye Öğeleri Alanı"
@@ -1236,8 +1242,10 @@ msgid "Missing Partner"
 msgstr "Eksik İş Ortağı"
 
 #. module: account_financial_report
+#. odoo-javascript
 #. odoo-python
 #: code:addons/account_financial_report/report/open_items.py:0
+#: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
 msgid "Missing Salesperson"
 msgstr "Eksik Satış Temsilcisi"
 
@@ -1525,6 +1533,12 @@ msgid ""
 msgstr ""
 "Ref -\n"
 "                    Etiketi"
+
+#. module: account_financial_report
+#. odoo-javascript
+#: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportLines/accountReportLines.esm.js:0
+msgid "Record"
+msgstr "Kayıt"
 
 #. module: account_financial_report
 #. odoo-python
@@ -2046,3 +2060,10 @@ msgstr "genişlik: 8.11%;"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Son D??zenleme"
+
+
+#. module: account_financial_report
+#. odoo-javascript
+#: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/openItemsController.esm.js:0
+msgid "Salesperson ending balance"
+msgstr ""
