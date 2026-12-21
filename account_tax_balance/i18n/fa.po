@@ -282,36 +282,21 @@ msgid "Wizard Open Tax Balances"
 msgstr "ویزارد باز کردن مانده‌های مالیاتی"
 
 #. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "liquidity"
-msgstr "نقدینگی"
-
-#. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
 msgid "or"
 msgstr "یا"
 
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "payable"
-msgstr "پرداختنی"
+#~ msgid "liquidity"
+#~ msgstr "نقدینگی"
 
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "payable_refund"
-msgstr "استرداد پرداختنی"
+#~ msgid "payable"
+#~ msgstr "پرداختنی"
 
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "receivable"
-msgstr "دریافتنی"
+#~ msgid "payable_refund"
+#~ msgstr "استرداد پرداختنی"
 
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "receivable_refund"
-msgstr "استرداد دریافتنی"
+#~ msgid "receivable"
+#~ msgstr "دریافتنی"
+
+#~ msgid "receivable_refund"
+#~ msgstr "استرداد دریافتنی"

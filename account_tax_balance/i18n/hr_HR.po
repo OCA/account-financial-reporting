@@ -94,6 +94,9 @@ msgid "Date Range"
 msgstr "Raspon datuma"
 
 #. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__display_name
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__display_name
 msgid "Display Name"
 msgstr "Naziv "
@@ -116,16 +119,14 @@ msgid "From Date"
 msgstr "Od datuma"
 
 #. module: account_tax_balance
-#: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_search_balance
-msgid "Group By"
-msgstr "Grupiraj po"
-
-#. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__has_moves
 msgid "Has balance in period"
 msgstr "Ima saldo u periodu"
 
 #. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move__id
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__id
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__id
 msgid "ID"
 msgstr "ID"
@@ -292,6 +293,9 @@ msgstr "wizard.open.tax.balances"
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
 msgid "or"
 msgstr "ili"
+
+#~ msgid "Group By"
+#~ msgstr "Grupiraj po"
 
 #, fuzzy
 #~ msgid "Journal Entries"

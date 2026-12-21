@@ -280,36 +280,6 @@ msgid "Wizard Open Tax Balances"
 msgstr ""
 
 #. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "liquidity"
-msgstr ""
-
-#. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
 msgid "or"
-msgstr ""
-
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "payable"
-msgstr ""
-
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "payable_refund"
-msgstr ""
-
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "receivable"
-msgstr ""
-
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "receivable_refund"
 msgstr ""

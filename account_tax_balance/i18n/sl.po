@@ -283,36 +283,21 @@ msgid "Wizard Open Tax Balances"
 msgstr "Čarovnik za odpiranje davčne bilance"
 
 #. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "liquidity"
-msgstr "likvidnost"
-
-#. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
 msgid "or"
 msgstr "ali"
 
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "payable"
-msgstr "obveznost"
+#~ msgid "liquidity"
+#~ msgstr "likvidnost"
 
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "payable_refund"
-msgstr "obveznost_dobropis"
+#~ msgid "payable"
+#~ msgstr "obveznost"
 
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "receivable"
-msgstr "terjatev"
+#~ msgid "payable_refund"
+#~ msgstr "obveznost_dobropis"
 
-#. module: account_tax_balance
-#. odoo-python
-#: code:addons/account_tax_balance/models/account_move.py:0
-msgid "receivable_refund"
-msgstr "terjatev_dobropis"
+#~ msgid "receivable"
+#~ msgstr "terjatev"
+
+#~ msgid "receivable_refund"
+#~ msgstr "terjatev_dobropis"

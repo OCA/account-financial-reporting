@@ -92,6 +92,9 @@ msgid "Date Range"
 msgstr "Datumreeks"
 
 #. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__display_name
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__display_name
 msgid "Display Name"
 msgstr "Weergavenaam"
@@ -114,16 +117,14 @@ msgid "From Date"
 msgstr "Vanaf datum"
 
 #. module: account_tax_balance
-#: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_search_balance
-msgid "Group By"
-msgstr "Groeperen Op"
-
-#. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__has_moves
 msgid "Has balance in period"
 msgstr "Heeft balans in periode"
 
 #. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move__id
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__id
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__id
 msgid "ID"
 msgstr "ID"
@@ -289,6 +290,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
 msgid "or"
 msgstr "of"
+
+#~ msgid "Group By"
+#~ msgstr "Groeperen Op"
 
 #~ msgid "Move type"
 #~ msgstr "Beweeg type"

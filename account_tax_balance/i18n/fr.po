@@ -92,6 +92,9 @@ msgid "Date Range"
 msgstr "Plage de date"
 
 #. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__display_name
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
@@ -114,16 +117,14 @@ msgid "From Date"
 msgstr "A partir de la date"
 
 #. module: account_tax_balance
-#: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_search_balance
-msgid "Group By"
-msgstr "Groupe de"
-
-#. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__has_moves
 msgid "Has balance in period"
 msgstr "Le Solde de la Periode"
 
 #. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move__id
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__id
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__id
 msgid "ID"
 msgstr "ID"
@@ -289,6 +290,9 @@ msgstr "Mage Soldes de Taxes Ouverts"
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
 msgid "or"
 msgstr "ou"
+
+#~ msgid "Group By"
+#~ msgstr "Groupe de"
 
 #~ msgid "Move type"
 #~ msgstr "Type change"
