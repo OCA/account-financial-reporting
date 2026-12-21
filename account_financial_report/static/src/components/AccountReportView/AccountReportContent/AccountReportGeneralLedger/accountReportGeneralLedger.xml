@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
     <t t-name="account_financial_report.AccountReportGeneralLedger">
         <details
-            t-foreach="rows"
+            t-foreach="this.rows"
             t-as="account"
             t-key="account.key"
             open="open"
@@ -19,7 +19,11 @@
                 >
                     <thead class="table-light">
                         <tr>
-                            <th t-foreach="columns" t-as="column" t-key="column.key">
+                            <th
+                                t-foreach="this.columns"
+                                t-as="column"
+                                t-key="column.key"
+                            >
                                 <span t-out="column.label" />
                             </th>
                         </tr>
@@ -32,40 +36,41 @@
                         >
                             <tr class="bg-body-tertiary">
                                 <td
-                                    t-att-colspan="isGroupOpen(group) ? columns.length : groupLabelColspan"
+                                    t-att-colspan="this.isGroupOpen(group) ? this.columns.length : this.groupLabelColspan"
                                 >
                                     <button
                                         type="button"
                                         class="btn p-0 border-0 fw-bold text-body text-start"
-                                        t-att-aria-expanded="isGroupOpen(group) ? 'true' : 'false'"
+                                        t-att-aria-expanded="this.isGroupOpen(group) ? 'true' : 'false'"
                                         t-on-click="() => this.toggleGroup(group)"
                                     >
                                         <i
-                                            t-att-class="isGroupOpen(group) ? 'fa fa-caret-down me-2' : 'fa fa-caret-right me-2'"
+                                            class="oi"
+                                            t-att-data-icon="this.isGroupOpen(group) ? 'arrow_drop_down' : 'arrow_right'"
                                             aria-hidden="true"
                                         />
                                         <t t-out="group.name" />
                                     </button>
                                 </td>
                                 <AccountReportLines
-                                    t-if="!isGroupOpen(group)"
-                                    columns="groupBalanceColumns"
-                                    row="balanceRow(group, account)"
+                                    t-if="!this.isGroupOpen(group)"
+                                    columns="this.groupBalanceColumns"
+                                    row="this.balanceRow(group, account)"
                                 />
                             </tr>
-                            <t t-if="isGroupOpen(group)">
+                            <t t-if="this.isGroupOpen(group)">
                                 <t
                                     t-call="account_financial_report.GeneralLedgerSectionRows"
-                                >
-                                    <t t-set="section" t-value="group" />
-                                </t>
+                                    section="group"
+                                />
                             </t>
                         </tbody>
                     </t>
                     <tbody t-else="">
-                        <t t-call="account_financial_report.GeneralLedgerSectionRows">
-                            <t t-set="section" t-value="account" />
-                        </t>
+                        <t
+                            t-call="account_financial_report.GeneralLedgerSectionRows"
+                            section="account"
+                        />
                     </tbody>
                     <tfoot
                         t-if="account.groups and account.showTotal"
@@ -73,28 +78,31 @@
                     >
                         <tr class="border-top fw-bold">
                             <AccountReportLines
-                                columns="columns"
-                                row="balanceRow(account, account)"
+                                columns="this.columns"
+                                row="this.balanceRow(account, account)"
                             />
                         </tr>
                     </tfoot>
                 </table>
             </div>
         </details>
-        <p t-if="!rows.length" class="text-muted">No records found.</p>
+        <p t-if="!this.rows.length" class="text-muted">No records found.</p>
     </t>
     <t t-name="account_financial_report.GeneralLedgerSectionRows">
         <tr class="fw-bold">
             <AccountReportLines
-                columns="columns"
-                row="balanceRow(section, account, true)"
+                columns="this.columns"
+                row="this.balanceRow(section, account, true)"
             />
         </tr>
         <tr t-foreach="section.moveLines" t-as="row" t-key="row.key">
-            <AccountReportLines columns="columns" row="row" />
+            <AccountReportLines columns="this.columns" row="row" />
         </tr>
         <tr class="table-light border-top fw-bold">
-            <AccountReportLines columns="columns" row="balanceRow(section, account)" />
+            <AccountReportLines
+                columns="this.columns"
+                row="this.balanceRow(section, account)"
+            />
         </tr>
     </t>
 </templates>

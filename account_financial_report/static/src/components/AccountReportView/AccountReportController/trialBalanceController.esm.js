@@ -1,8 +1,8 @@
 // Copyright 2026 Tecnativa - Adasat Torres
 // License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 import {formatDate, parseDate} from "@web/core/l10n/dates";
-import {Domain} from "@web/core/domain";
 import {AccountReportController} from "./accountReportController.esm";
+import {Domain} from "@web/core/domain";
 import {_t} from "@web/core/l10n/translation";
 import {accountReportControllerRegistry} from "./registry.esm";
 
@@ -143,10 +143,7 @@ export class TrialBalanceController extends AccountReportController {
                     {
                         key: "code",
                         value: trialBalance.code,
-                        model:
-                            trialBalance.type === "group_type"
-                                ? "account.group"
-                                : "account.account",
+                        model: "account.account",
                         resId: id,
                         clickable: Boolean(id),
                         openType: "record",
@@ -154,10 +151,7 @@ export class TrialBalanceController extends AccountReportController {
                     {
                         key: "account",
                         value: trialBalance.name,
-                        model:
-                            trialBalance.type === "group_type"
-                                ? "account.group"
-                                : "account.account",
+                        model: "account.account",
                         resId: id,
                         clickable: Boolean(id),
                         openType: "record",

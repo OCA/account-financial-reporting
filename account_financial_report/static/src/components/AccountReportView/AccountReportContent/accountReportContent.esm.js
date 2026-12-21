@@ -1,5 +1,6 @@
 // Copyright 2026 Tecnativa - Adasat Torres
 // License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+import {Component, t, useProps} from "@odoo/owl";
 import {AccountReportAgedPartnerBalance} from "./AccountReportAgedPartnerBalance/accountReportAgedPartnerBalance.esm";
 import {AccountReportFilters} from "./AccountReportFilters/accountReportFilters.esm";
 import {AccountReportGeneralLedger} from "./AccountReportGeneralLedger/accountReportGeneralLedger.esm";
@@ -8,7 +9,6 @@ import {AccountReportOpenItems} from "./AccountReportOpenItems/accountReportOpen
 import {AccountReportSidebar} from "./AccountReportSidebar/accountReportSidebar.esm";
 import {AccountReportTrialBalance} from "./AccountReportTrialBalance/accountReportTrialBalance.esm";
 import {AccountReportVATReport} from "./AccountReportVATReport/accountReportVATReport.esm";
-import {Component} from "@odoo/owl";
 import {Pager} from "@web/core/pager/pager";
 
 export class AccountReportContent extends Component {
@@ -26,9 +26,9 @@ export class AccountReportContent extends Component {
         Pager,
     };
 
-    static props = {
-        reportState: Object,
-    };
+    props = useProps({
+        reportState: t.object(),
+    });
 
     components_map = {
         vat_report: AccountReportVATReport,

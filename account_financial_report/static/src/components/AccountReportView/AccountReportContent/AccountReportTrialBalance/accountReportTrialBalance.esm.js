@@ -1,15 +1,15 @@
 // Copyright 2026 Tecnativa - Adasat Torres
 // License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+import {Component, t, useProps} from "@odoo/owl";
 import {AccountReportLines} from "../AccountReportLines/accountReportLines.esm";
-import {Component} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 
 export class AccountReportTrialBalance extends Component {
     static template = "account_financial_report.AccountReportTrialBalance";
 
-    static props = {
-        reportState: Object,
-    };
+    props = useProps({
+        reportState: t.object(),
+    });
 
     static components = {
         AccountReportLines,

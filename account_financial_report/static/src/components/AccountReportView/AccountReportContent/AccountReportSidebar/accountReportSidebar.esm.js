@@ -1,17 +1,17 @@
 // Copyright 2026 Tecnativa - Adasat Torres
 // License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
-import {Component, useState} from "@odoo/owl";
+import {Component, proxy, t, useProps} from "@odoo/owl";
 
 export class AccountReportSidebar extends Component {
     static template = "account_financial_report.AccountReportSidebar";
 
-    static props = {
-        reportState: Object,
-        onSelect: Function,
-    };
+    props = useProps({
+        reportState: t.object(),
+        onSelect: t.function(),
+    });
 
     setup() {
-        this.state = useState({expanded: {}, search: ""});
+        this.state = proxy({expanded: {}, search: ""});
     }
 
     get searchQuery() {

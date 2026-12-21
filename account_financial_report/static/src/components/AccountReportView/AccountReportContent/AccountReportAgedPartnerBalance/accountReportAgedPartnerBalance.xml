@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
     <t t-name="account_financial_report.AccountReportAgedPartnerBalance">
         <details
-            t-foreach="rows"
+            t-foreach="this.rows"
             t-as="account"
             t-key="account.key"
             open="open"
@@ -18,12 +18,16 @@
                 >
                     <thead class="table-light">
                         <tr>
-                            <th t-foreach="columns" t-as="column" t-key="column.key">
+                            <th
+                                t-foreach="this.columns"
+                                t-as="column"
+                                t-key="column.key"
+                            >
                                 <t t-out="column.label" />
                             </th>
                         </tr>
                     </thead>
-                    <t t-if="options.showMoveLineDetails">
+                    <t t-if="this.options.showMoveLineDetails">
                         <tbody
                             t-foreach="account.partners"
                             t-as="partner"
@@ -31,38 +35,42 @@
                         >
                             <tr class="bg-body-tertiary">
                                 <td
-                                    t-att-colspan="isPartnerOpen(partner) ? columns.length : partnerLabelColspan"
+                                    t-att-colspan="this.isPartnerOpen(partner) ? this.columns.length : this.partnerLabelColspan"
                                 >
                                     <button
                                         type="button"
                                         class="btn p-0 border-0 fw-bold text-body text-start"
-                                        t-att-aria-expanded="isPartnerOpen(partner) ? 'true' : 'false'"
+                                        t-att-aria-expanded="this.isPartnerOpen(partner) ? 'true' : 'false'"
                                         t-on-click="() => this.togglePartner(partner)"
                                     >
                                         <i
-                                            t-att-class="isPartnerOpen(partner) ? 'fa fa-caret-down me-2' : 'fa fa-caret-right me-2'"
+                                            class="oi"
+                                            t-att-data-icon="this.isPartnerOpen(partner) ? 'arrow_drop_down' : 'arrow_right'"
                                             aria-hidden="true"
                                         />
                                         <t t-out="partner.name" />
                                     </button>
                                 </td>
                                 <AccountReportLines
-                                    t-if="!isPartnerOpen(partner)"
-                                    columns="partnerBalanceColumns"
+                                    t-if="!this.isPartnerOpen(partner)"
+                                    columns="this.partnerBalanceColumns"
                                     row="partner.total"
                                 />
                             </tr>
-                            <t t-if="isPartnerOpen(partner)">
+                            <t t-if="this.isPartnerOpen(partner)">
                                 <tr
                                     t-foreach="partner.moveLines"
                                     t-as="row"
                                     t-key="row.key"
                                 >
-                                    <AccountReportLines columns="columns" row="row" />
+                                    <AccountReportLines
+                                        columns="this.columns"
+                                        row="row"
+                                    />
                                 </tr>
                                 <tr class="table-light border-top fw-bold">
                                     <AccountReportLines
-                                        columns="columns"
+                                        columns="this.columns"
                                         row="partner.total"
                                     />
                                 </tr>
@@ -71,16 +79,16 @@
                     </t>
                     <tbody t-else="">
                         <tr t-foreach="account.partners" t-as="row" t-key="row.key">
-                            <AccountReportLines columns="columns" row="row" />
+                            <AccountReportLines columns="this.columns" row="row" />
                         </tr>
                     </tbody>
                     <tfoot class="table-light">
                         <tr class="border-top fw-bold">
-                            <AccountReportLines columns="columns" row="account" />
+                            <AccountReportLines columns="this.columns" row="account" />
                         </tr>
                         <tr>
                             <AccountReportLines
-                                columns="percentageColumns"
+                                columns="this.percentageColumns"
                                 row="account.percentages"
                             />
                         </tr>
@@ -88,6 +96,6 @@
                 </table>
             </div>
         </details>
-        <p t-if="!rows.length" class="text-muted">No records found.</p>
+        <p t-if="!this.rows.length" class="text-muted">No records found.</p>
     </t>
 </templates>

@@ -110,8 +110,8 @@
                     <field name="only_one_unaffected_earnings_account" invisible="1" />
                     <group />
                     <h4>
-                        General Ledger can be computed only if selected company have
-                        only one unaffected earnings account.
+                        General Ledger can be computed only if the selected company has
+                        an unaffected earnings account.
                     </h4>
                     <group />
                 </div>

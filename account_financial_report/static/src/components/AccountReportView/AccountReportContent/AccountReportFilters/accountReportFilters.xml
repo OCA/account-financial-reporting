@@ -5,21 +5,21 @@
             <button
                 type="button"
                 class="btn btn-link d-flex align-items-center gap-2 text-muted text-decoration-none p-0 w-100 text-start"
-                t-att-class="state.open ? 'mb-3' : ''"
-                t-att-aria-expanded="state.open"
-                t-on-click="toggleFilters"
+                t-att-class="this.state.open ? 'mb-3' : ''"
+                t-att-aria-expanded="this.state.open"
+                t-on-click="this.toggleFilters"
             >
-                <i class="fa fa-filter" aria-hidden="true" />
+                <i class="oi oi-filled" data-icon="filter_alt" aria-hidden="true" />
                 <span class="small fw-semibold">Filters</span>
                 <i
-                    class="ms-auto"
-                    t-att-class="state.open ? 'fa fa-chevron-up' : 'fa fa-chevron-down'"
+                    class="oi ms-auto"
+                    t-att-data-icon="this.state.open ? 'expand_less' : 'expand_more'"
                     aria-hidden="true"
                 />
             </button>
 
-            <div t-if="state.open" class="row g-3">
-                <t t-foreach="filters" t-as="filter" t-key="filter.key">
+            <div t-if="this.state.open" class="row g-3">
+                <t t-foreach="this.filters" t-as="filter" t-key="filter.key">
                     <div class="col-12 col-sm-6 col-lg-3">
                         <div class="border-start ps-3 h-100">
                             <div class="small text-muted mb-1 text-break">

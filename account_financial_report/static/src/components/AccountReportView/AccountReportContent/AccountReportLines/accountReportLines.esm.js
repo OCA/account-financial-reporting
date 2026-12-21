@@ -1,17 +1,17 @@
 // Copyright 2026 Tecnativa - Adasat Torres
 // License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+import {Component, t, useProps} from "@odoo/owl";
 import {formatDate, parseDate} from "@web/core/l10n/dates";
-import {Component} from "@odoo/owl";
-import {formatMonetary} from "@web/views/fields/formatters";
 import {_t} from "@web/core/l10n/translation";
+import {formatMonetary} from "@web/views/fields/formatters";
 import {useService} from "@web/core/utils/hooks";
 
 export class AccountReportLines extends Component {
     static template = "account_financial_report.AccountReportLines";
-    static props = {
-        row: Object,
-        columns: Object,
-    };
+    props = useProps({
+        row: t.object(),
+        columns: t.array(t.object()),
+    });
 
     setup() {
         this.action = useService("action");

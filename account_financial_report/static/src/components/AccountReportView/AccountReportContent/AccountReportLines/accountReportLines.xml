@@ -2,15 +2,15 @@
 <templates xml:space="preserve">
 
  <t t-name="account_financial_report.AccountReportLines">
-        <t t-foreach="columns" t-as="column" t-key="column.key">
+        <t t-foreach="this.columns" t-as="column" t-key="column.key">
             <t
                 t-set="cell"
-                t-value="row.values.find((val) => (val.key === column.key))"
+                t-value="this.row.values.find((val) => (val.key === column.key))"
             />
             <td
                 t-if="column.show"
-                t-att-style="column.key === 'account' and row.level !== undefined
-                ? 'padding-left: ' + (12 + row.level * 16) + 'px;'
+                t-att-style="column.key === 'account' and this.row.level !== undefined
+                ? 'padding-left: ' + (12 + this.row.level * 16) + 'px;'
                 : ''"
             >
                 <div t-if="column.type === 'tags'" class="d-flex flex-wrap gap-1">
@@ -35,19 +35,19 @@
                     type="button"
                     class="btn btn-link p-0 border-0"
                     t-on-click="() => this.openRecords(cell.model, cell.domain)"
-                    t-out="formatValue(cell.value, column.type, cell.currencyId ?? row.currencyId)"
+                    t-out="this.formatValue(cell.value, column.type, cell.currencyId ?? this.row.currencyId)"
                 />
                 <t t-elif="cell and cell.clickable and cell.openType == 'record'">
                     <button
                         type="button"
                         class="btn btn-link p-0 border-0"
                         t-on-click="() => this.openRecord(cell?.model, cell?.resId)"
-                        t-out="formatValue(cell?.value, column.type, cell?.currencyId ?? row.currencyId)"
+                        t-out="this.formatValue(cell?.value, column.type, cell?.currencyId ?? this.row.currencyId)"
                     />
                 </t>
                 <span
                     t-else=""
-                    t-out="formatValue(cell?.value, column.type, cell?.currencyId ?? row.currencyId)"
+                    t-out="this.formatValue(cell?.value, column.type, cell?.currencyId ?? this.row.currencyId)"
                 />
             </td>
         </t>

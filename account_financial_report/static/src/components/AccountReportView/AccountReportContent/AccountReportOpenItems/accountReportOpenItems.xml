@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
     <t t-name="account_financial_report.AccountReportOpenItems">
         <details
-            t-foreach="rows"
+            t-foreach="this.rows"
             t-as="account"
             t-key="account.key"
             open="open"
@@ -18,19 +18,23 @@
                 >
                     <thead class="table-light">
                         <tr>
-                            <th t-foreach="columns" t-as="column" t-key="column.key">
+                            <th
+                                t-foreach="this.columns"
+                                t-as="column"
+                                t-key="column.key"
+                            >
                                 <t t-out="column.label" />
                             </th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr t-foreach="account.moveLines" t-as="row" t-key="row.key">
-                            <AccountReportLines columns="columns" row="row" />
+                            <AccountReportLines columns="this.columns" row="row" />
                         </tr>
                     </tbody>
                     <tbody t-foreach="account.groups" t-as="group" t-key="group.key">
                         <tr class="table-light fw-bold">
-                            <td t-att-colspan="columns.length">
+                            <td t-att-colspan="this.columns.length">
                                 <t t-out="group.name" />
                             </td>
                         </tr>
@@ -41,7 +45,7 @@
                                 t-key="partner.key"
                             >
                                 <tr class="fw-bold">
-                                    <td t-att-colspan="columns.length">
+                                    <td t-att-colspan="this.columns.length">
                                         <t t-out="partner.name" />
                                     </td>
                                 </tr>
@@ -50,11 +54,14 @@
                                     t-as="row"
                                     t-key="row.key"
                                 >
-                                    <AccountReportLines columns="columns" row="row" />
+                                    <AccountReportLines
+                                        columns="this.columns"
+                                        row="row"
+                                    />
                                 </tr>
                                 <tr class="border-top fw-bold">
                                     <AccountReportLines
-                                        columns="columns"
+                                        columns="this.columns"
                                         row="partner.total"
                                     />
                                 </tr>
@@ -62,21 +69,27 @@
                         </t>
                         <t t-else="">
                             <tr t-foreach="group.moveLines" t-as="row" t-key="row.key">
-                                <AccountReportLines columns="columns" row="row" />
+                                <AccountReportLines columns="this.columns" row="row" />
                             </tr>
                         </t>
                         <tr class="table-light border-top fw-bold">
-                            <AccountReportLines columns="columns" row="group.total" />
+                            <AccountReportLines
+                                columns="this.columns"
+                                row="group.total"
+                            />
                         </tr>
                     </tbody>
                     <tfoot class="table-light">
                         <tr class="border-top fw-bold">
-                            <AccountReportLines columns="columns" row="account.total" />
+                            <AccountReportLines
+                                columns="this.columns"
+                                row="account.total"
+                            />
                         </tr>
                     </tfoot>
                 </table>
             </div>
         </details>
-        <p t-if="!rows.length" class="text-muted">No records found.</p>
+        <p t-if="!this.rows.length" class="text-muted">No records found.</p>
     </t>
 </templates>

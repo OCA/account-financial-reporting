@@ -1,17 +1,18 @@
 // Copyright 2026 Tecnativa - Adasat Torres
 // License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
-import {Component, onWillStart, useState} from "@odoo/owl";
+import {Component, onWillStart, proxy, usePlugin, useProps} from "@odoo/owl";
 import {AccountReportContent} from "./AccountReportContent/accountReportContent.esm";
 import {AccountReportHeader} from "./AccountReportHeader/accountReportHeader.esm";
 import {Layout} from "@web/search/layout";
+import {UIPlugin} from "@web/core/ui/ui_plugin";
 import {getReportController} from "./AccountReportController/reportControllerLoader.esm";
 import {registry} from "@web/core/registry";
-import {standardActionServiceProps} from "@web/webclient/actions/action_service";
+import {standardActionServiceProps} from "@web/webclient/actions/action_plugin";
 import {useService} from "@web/core/utils/hooks";
 
 export class AccountReportView extends Component {
     static template = "account_financial_report.AccountReportView";
-    static props = {...standardActionServiceProps};
+    props = useProps({...standardActionServiceProps});
     static components = {
         AccountReportHeader,
         AccountReportContent,
@@ -20,9 +21,9 @@ export class AccountReportView extends Component {
 
     setup() {
         this.orm = useService("orm");
-        this.ui = useService("ui");
+        this.ui = usePlugin(UIPlugin);
         this.action = useService("action");
-        this.reportState = useState({
+        this.reportState = proxy({
             exportReport: this.exportReport.bind(this),
             exporting: false,
             pagination: {

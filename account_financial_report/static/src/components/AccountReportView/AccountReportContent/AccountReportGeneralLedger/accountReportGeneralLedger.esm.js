@@ -1,16 +1,16 @@
 // Copyright 2026 Tecnativa - Adasat Torres
 // License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
-import {Component, useState} from "@odoo/owl";
+import {Component, proxy, t, useProps} from "@odoo/owl";
 import {AccountReportLines} from "../AccountReportLines/accountReportLines.esm";
 import {_t} from "@web/core/l10n/translation";
 
 export class AccountReportGeneralLedger extends Component {
     static template = "account_financial_report.AccountReportGeneralLedger";
-    static props = {reportState: Object};
+    props = useProps({reportState: t.object()});
     static components = {AccountReportLines};
 
     setup() {
-        this.state = useState({collapsedGroups: {}});
+        this.state = proxy({collapsedGroups: {}});
     }
 
     isGroupOpen(group) {

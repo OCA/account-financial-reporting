@@ -11,7 +11,7 @@
                     role="alert"
                     invisible="grouped_by!='analytic_account'"
                 >
-                    <i class="fa fa-exclamation-triangle mr-3" />
+                    <i class="oi mr-3" data-icon="warning" />
                     Duplicate amounts may be shown because more than one analytical account may be defined in the journal items.
                 </div>
                 <group name="main_info">
@@ -118,8 +118,8 @@
                     <field name="only_one_unaffected_earnings_account" invisible="1" />
                     <group />
                     <h4>
-                        Trial Balance can be computed only if selected company have only
-                        one unaffected earnings account.
+                        Trial Balance can be computed only if the selected company has
+                        an unaffected earnings account.
                     </h4>
                     <group />
                 </div>
