@@ -230,7 +230,12 @@ class JournalLedgerXslx(models.AbstractModel):
             and journal.currency_id.name
             or journal.company_id.currency_id.name
         )
-        sheet_name = f"Tax - {journal.code} ({currency_name}) - {journal.name}"
+        sheet_name = self.env._(
+            "Tax - %(code)s (%(currency)s) - %(journal)s",
+            code=journal.code,
+            currency=currency_name,
+            journal=journal.name,
+        )
         self._generate_taxes_summary(
             workbook, sheet_name, ledger["tax_lines"], report_data
         )
