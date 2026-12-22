@@ -312,6 +312,40 @@ class TestCashFlow(TransactionCase):
             self.env["mis.cash_flow.forecast_line"].browse(line_ids).exists()
         )
 
+    def test_open_related_line(self):
+        move = self.env["account.move"].create(
+            {
+                "journal_id": self.journal.id,
+                "company_id": self.company.id,
+                "move_type": "entry",
+                "line_ids": [
+                    Command.create({"account_id": self.bank_account.id, "debit": 100}),
+                    Command.create({"account_id": self.account.id, "credit": 100}),
+                ],
+            }
+        )
+        forecast_line = self.env["mis.cash_flow.forecast_line"].create(
+            {
+                "account_id": self.account.id,
+                "date": Date.today(),
+                "balance": 1000,
+                "company_id": self.company.id,
+            }
+        )
+        self.env.flush_all()
+        for record in (move.line_ids[0], forecast_line):
+            cash_flow_id = (
+                -record.id if record._name == "account.move.line" else record.id
+            )
+            with self.subTest(model=record._name):
+                action = (
+                    self.env["mis.cash_flow"]
+                    .browse(cash_flow_id)
+                    .action_open_related_line()
+                )
+                self.assertEqual(action["res_model"], record._name)
+                self.assertEqual(action["res_id"], record.id)
+
     def check_matrix(self, args=None, ignore_rows=None):
         if not args:
             args = []

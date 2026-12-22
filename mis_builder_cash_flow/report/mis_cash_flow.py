@@ -108,10 +108,10 @@ class MisCashFlow(models.Model):
     def action_open_related_line(self):
         self.ensure_one()
         if self.line_type == "move_line":
-            return self.move_line_id.get_formview_action()
+            return self.move_line_id.get_record_default_action()
         else:
             return (
                 self.env["mis.cash_flow.forecast_line"]
                 .browse(self.id)
-                .get_formview_action()
+                .get_record_default_action()
             )

@@ -55,7 +55,7 @@
                             name="action_view_generated_forecast_lines"
                             type="object"
                             class="oe_stat_button"
-                            icon="fa-list-alt"
+                            icon="list_alt"
                         >
                             <field
                                 name="forecast_line_count"
