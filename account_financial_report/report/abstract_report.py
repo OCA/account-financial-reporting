@@ -19,11 +19,17 @@ class AgedPartnerBalanceReport(models.AbstractModel):
     ]
 
     @api.model
+    def _get_account_domain_leaf(self, account_ids):
+        if account_ids:
+            return ("account_id", "in", account_ids)
+        return ("account_id.reconcile", "=", True)
+
+    @api.model
     def _get_move_lines_domain_not_reconciled(
         self, company_id, account_ids, partner_ids, only_posted_moves, date_from
     ):
         domain = [
-            ("account_id", "in", account_ids),
+            self._get_account_domain_leaf(account_ids),
             ("company_id", "=", company_id),
             ("reconciled", "=", False),
         ]
@@ -42,7 +48,7 @@ class AgedPartnerBalanceReport(models.AbstractModel):
         self, new_ml_ids, account_ids, company_id, partner_ids, only_posted_moves
     ):
         domain = [
-            ("account_id", "in", account_ids),
+            self._get_account_domain_leaf(account_ids),
             ("company_id", "=", company_id),
             ("id", "in", new_ml_ids),
         ]
