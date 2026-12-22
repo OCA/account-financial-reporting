@@ -118,6 +118,32 @@ addTour("general_ledger_html", [
 
 addTour("journal_ledger_html", [...pickDateRange(), ...openReport(), ...exportXlsx()]);
 
+addTour("journal_ledger_columns_html", [
+    ...pickDateRange(),
+    ...openReport(),
+    {
+        content: "The visible columns are shown",
+        trigger: "table thead th:contains(Debit)",
+    },
+    {
+        content: "The column hidden in the report options is not shown",
+        trigger: "body:not(:has(table thead th:contains(Taxes)))",
+    },
+]);
+
+addTour("open_items_columns_html", [
+    tickCheckbox("receivable_accounts_only"),
+    ...openReport(),
+    {
+        content: "The visible columns are shown",
+        trigger: "table thead th:contains(Residual)",
+    },
+    {
+        content: "The column hidden in the report options is not shown",
+        trigger: "body:not(:has(table thead th:contains(Journal)))",
+    },
+]);
+
 addTour("open_items_html", [
     tickCheckbox("receivable_accounts_only"),
     ...openReport(),

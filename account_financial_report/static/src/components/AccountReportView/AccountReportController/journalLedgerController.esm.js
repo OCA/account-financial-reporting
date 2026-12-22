@@ -51,26 +51,66 @@ export class JournalLedgerController extends AccountReportController {
             {
                 key: "auto_sequence",
                 label: _t("Sequence"),
-                show: Boolean(this.datas.with_auto_sequence),
+                show:
+                    Boolean(this.datas.with_auto_sequence) &&
+                    this.isColumnVisible("sequence"),
             },
-            {key: "entry", label: _t("Entry"), show: true},
-            {key: "date", label: _t("Date"), type: "date", show: true},
-            {key: "account", label: _t("Account"), show: true},
-            {key: "partner", label: _t("Partner"), show: true},
-            {key: "label", label: _t("Ref - Label"), show: true},
-            {key: "taxes", label: _t("Taxes"), type: "tags", show: true},
-            {key: "debit", label: _t("Debit"), type: "monetary", show: true},
-            {key: "credit", label: _t("Credit"), type: "monetary", show: true},
+            {key: "entry", label: _t("Entry"), show: this.isColumnVisible("entry")},
+            {
+                key: "date",
+                label: _t("Date"),
+                type: "date",
+                show: this.isColumnVisible("date"),
+            },
+            {
+                key: "account",
+                label: _t("Account"),
+                show:
+                    this.isColumnVisible("account_code") ||
+                    this.isColumnVisible("account_name"),
+            },
+            {
+                key: "partner",
+                label: _t("Partner"),
+                show: this.isColumnVisible("partner"),
+            },
+            {
+                key: "label",
+                label: _t("Ref - Label"),
+                show: this.isColumnVisible("label"),
+            },
+            {
+                key: "taxes",
+                label: _t("Taxes"),
+                type: "tags",
+                show: this.isColumnVisible("taxes"),
+            },
+            {
+                key: "debit",
+                label: _t("Debit"),
+                type: "monetary",
+                show: this.isColumnVisible("debit"),
+            },
+            {
+                key: "credit",
+                label: _t("Credit"),
+                type: "monetary",
+                show: this.isColumnVisible("credit"),
+            },
             {
                 key: "currency",
                 label: _t("Cur."),
-                show: Boolean(this.datas.foreign_currency),
+                show:
+                    Boolean(this.datas.foreign_currency) &&
+                    this.isColumnVisible("foreign_currency"),
             },
             {
                 key: "amount_currency",
                 label: _t("Amount Cur."),
                 type: "monetary",
-                show: Boolean(this.datas.foreign_currency),
+                show:
+                    Boolean(this.datas.foreign_currency) &&
+                    this.isColumnVisible("foreign_currency"),
             },
         ];
     }

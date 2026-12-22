@@ -10,7 +10,9 @@ ACTIONS = {
     "trial_balance_analytic_html": "action_trial_balance_wizard",
     "general_ledger_html": "action_general_ledger_wizard",
     "journal_ledger_html": "action_journal_ledger_wizard",
+    "journal_ledger_columns_html": "action_journal_ledger_wizard",
     "open_items_html": "action_open_items_wizard",
+    "open_items_columns_html": "action_open_items_wizard",
     "aged_partner_balance_html": "action_aged_partner_balance_wizard",
     "vat_report_html": "action_vat_report_wizard",
     "vat_report_taxgroups_html": "action_vat_report_wizard",
@@ -89,6 +91,23 @@ class TestReportTours(AccountTestInvoicingHttpCommon):
 
     def test_journal_ledger_html_tour(self):
         self._start_tour("journal_ledger_html")
+
+    def test_journal_ledger_columns_html_tour(self):
+        # The Taxes column of the Journal Ledger is hidden by default
+        taxes_column = self.env.ref(
+            "account_financial_report.journal_ledger_report_wizard_column_taxes"
+        )
+        self.assertFalse(taxes_column.is_visible)
+        self._start_tour("journal_ledger_columns_html")
+
+    def test_open_items_columns_html_tour(self):
+        self.env["account.financial.report.column"].search(
+            [
+                ("res_model", "=", "open.items.report.wizard"),
+                ("expression_label", "=", "journal"),
+            ]
+        ).is_visible = False
+        self._start_tour("open_items_columns_html")
 
     def test_open_items_html_tour(self):
         self._start_tour("open_items_html")

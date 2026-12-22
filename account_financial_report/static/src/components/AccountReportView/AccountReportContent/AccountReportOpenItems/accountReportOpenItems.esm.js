@@ -12,6 +12,6 @@ export class AccountReportOpenItems extends Component {
         return this.props.reportState.filteredRows;
     }
     get columns() {
-        return this.props.reportState.columns;
+        return this.props.reportState.columns.filter((column) => column.show);
     }
 }

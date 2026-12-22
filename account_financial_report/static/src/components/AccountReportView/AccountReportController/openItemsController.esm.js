@@ -5,6 +5,19 @@ import {AccountReportController} from "./accountReportController.esm";
 import {_t} from "@web/core/l10n/translation";
 import {accountReportControllerRegistry} from "./registry.esm";
 
+// Column option of the wizard (`expression_label`) that shows each column.
+const OPEN_ITEMS_COLUMN_OPTIONS = {
+    date: "date",
+    move_name: "entry",
+    journal: "journal",
+    account: "account_code",
+    partner_name: "partner",
+    ref_label: "ref_label",
+    date_maturity: "date_due",
+    original: "original",
+    amount_residual: "residual",
+};
+
 export class OpenItemsController extends AccountReportController {
     getHeader() {
         return {
@@ -83,7 +96,12 @@ export class OpenItemsController extends AccountReportController {
                       },
                   ]
                 : []),
-        ].map((column) => ({...column, show: true}));
+        ].map((column) => ({
+            ...column,
+            show: this.isColumnVisible(
+                OPEN_ITEMS_COLUMN_OPTIONS[column.key] || "foreign_currency"
+            ),
+        }));
     }
 
     _getRow(line, account) {

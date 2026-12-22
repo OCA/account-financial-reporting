@@ -48,33 +48,84 @@ export class GeneralLedgerController extends AccountReportController {
 
     getColumns() {
         return [
-            {key: "date", label: _t("Date"), type: "date", show: true},
-            {key: "entry", label: _t("Entry"), show: true},
-            {key: "journal", label: _t("Journal"), show: true},
-            {key: "account", label: _t("Account"), show: true},
-            {key: "taxes", label: _t("Taxes"), type: "tags", show: true},
-            {key: "partner", label: _t("Partner"), show: true},
-            {key: "ref_label", label: _t("Ref - Label"), show: true},
+            {
+                key: "date",
+                label: _t("Date"),
+                type: "date",
+                show: this.isColumnVisible("date"),
+            },
+            {key: "entry", label: _t("Entry"), show: this.isColumnVisible("entry")},
+            {
+                key: "journal",
+                label: _t("Journal"),
+                show: this.isColumnVisible("journal"),
+            },
+            {
+                key: "account",
+                label: _t("Account"),
+                show: this.isColumnVisible("account_code"),
+            },
+            {
+                key: "taxes",
+                label: _t("Taxes"),
+                type: "tags",
+                show: this.isColumnVisible("taxes"),
+            },
+            {
+                key: "partner",
+                label: _t("Partner"),
+                show: this.isColumnVisible("partner"),
+            },
+            {
+                key: "ref_label",
+                label: _t("Ref - Label"),
+                show: this.isColumnVisible("ref_label"),
+            },
             {
                 key: "analytic_distribution",
                 label: _t("Analytic Distribution"),
-                show: Boolean(this.datas.show_cost_center),
+                show:
+                    Boolean(this.datas.show_cost_center) &&
+                    this.isColumnVisible("cost_center"),
             },
-            {key: "reconciliation", label: _t("Rec."), show: true},
-            {key: "debit", label: _t("Debit"), type: "monetary", show: true},
-            {key: "credit", label: _t("Credit"), type: "monetary", show: true},
-            {key: "balance", label: _t("Cumul. Bal."), type: "monetary", show: true},
+            {
+                key: "reconciliation",
+                label: _t("Rec."),
+                show: this.isColumnVisible("matching_number"),
+            },
+            {
+                key: "debit",
+                label: _t("Debit"),
+                type: "monetary",
+                show: this.isColumnVisible("debit"),
+            },
+            {
+                key: "credit",
+                label: _t("Credit"),
+                type: "monetary",
+                show: this.isColumnVisible("credit"),
+            },
+            {
+                key: "balance",
+                label: _t("Cumul. Bal."),
+                type: "monetary",
+                show: this.isColumnVisible("balance"),
+            },
             {
                 key: "amount_currency",
                 label: _t("Amount cur."),
                 type: "monetary",
-                show: Boolean(this.datas.foreign_currency),
+                show:
+                    Boolean(this.datas.foreign_currency) &&
+                    this.isColumnVisible("foreign_currency"),
             },
             {
                 key: "cumulative_currency",
                 label: _t("Cumul cur."),
                 type: "monetary",
-                show: Boolean(this.datas.foreign_currency),
+                show:
+                    Boolean(this.datas.foreign_currency) &&
+                    this.isColumnVisible("foreign_currency"),
             },
         ];
     }

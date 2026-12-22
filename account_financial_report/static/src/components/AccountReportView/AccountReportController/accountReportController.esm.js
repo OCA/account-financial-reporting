@@ -38,6 +38,18 @@ export class AccountReportController {
         return [];
     }
 
+    /**
+     * Whether the column is visible in the report options of the wizard.
+     * The report values carry a `<expression_label>_visible` key for each
+     * configurable column; a column without that key is always visible.
+     *
+     * @param {String} expressionLabel
+     * @returns {Boolean}
+     */
+    isColumnVisible(expressionLabel) {
+        return this.datas[`${expressionLabel}_visible`] !== false;
+    }
+
     extraData() {
         return {};
     }
