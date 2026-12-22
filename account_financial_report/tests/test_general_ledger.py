@@ -884,6 +884,30 @@ class TestGeneralLedgerReport(AccountTestInvoicingCommon):
         self.assertNotIn("Journal", labels)
         self.assertIn("Date", labels)
 
+    def test_column_visibility_on_create(self):
+        """The columns edited before the wizard is saved are kept.
+
+        The report buttons save the new wizard, so the inline list sends its
+        changes to ``create`` and not to ``write``.
+        """
+        journal_column = self.env["account.financial.report.column"].search(
+            [
+                ("res_model", "=", "general.ledger.report.wizard"),
+                ("expression_label", "=", "journal"),
+            ]
+        )
+        self.assertTrue(journal_column.is_visible)
+        self.env["general.ledger.report.wizard"].create(
+            {
+                "date_from": self.fy_date_start,
+                "date_to": self.fy_date_end,
+                "column_ids": [
+                    Command.update(journal_column.id, {"is_visible": False})
+                ],
+            }
+        )
+        self.assertFalse(journal_column.is_visible)
+
     def test_column_text_limit(self):
         """The per-column limit truncates the text of that column only."""
         wizard = self.env["general.ledger.report.wizard"].create(

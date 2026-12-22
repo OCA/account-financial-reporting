@@ -46,6 +46,17 @@ class AbstractWizard(models.AbstractModel):
         domain=lambda self: [("res_model", "=", self._name)],
     )
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        # The ORM does not apply the commands of a non-stored x2many on create:
+        # write them, so that the columns edited in the wizard before saving it
+        # for the first time (what the report buttons do) are kept.
+        for record, vals in zip(records, vals_list, strict=True):
+            if vals.get("column_ids"):
+                record.write({"column_ids": vals["column_ids"]})
+        return records
+
     @api.model
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
