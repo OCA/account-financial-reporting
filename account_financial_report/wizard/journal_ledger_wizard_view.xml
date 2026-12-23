@@ -9,6 +9,11 @@
             <form>
                 <group>
                     <field name="company_id" groups="base.group_multi_company" />
+                    <field
+                        name="company_id"
+                        groups="!base.group_multi_company"
+                        invisible="1"
+                    />
                 </group>
                 <separator string="Periods" />
                 <group>
@@ -45,6 +50,7 @@
                     <field
                         name="journal_ids"
                         widget="many2many_tags"
+                        domain="[('company_id', 'parent_of', company_id)]"
                         nolabel="1"
                         placeholder="Filtered journals (empty for all)"
                     />
