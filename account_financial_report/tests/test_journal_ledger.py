@@ -243,6 +243,43 @@ class TestJournalReport(AccountTestInvoicingCommon):
         self.check_report_journal_debit_credit(res_data, 250, 250)
         self.check_report_journal_debit_credit_taxes(res_data, 0, 300, 0, 50)
 
+    def test_02b_xlsx_with_taxes(self):
+        move_form = Form(
+            self.env["account.move"].with_context(
+                default_move_type="out_invoice", default_journal_id=self.journal_sale.id
+            )
+        )
+        move_form.partner_id = self.partner_2
+        with move_form.invoice_line_ids.new() as line_form:
+            line_form.name = "test"
+            line_form.quantity = 1.0
+            line_form.price_unit = 100
+            line_form.account_id = self.income_account
+            line_form.tax_ids.add(self.tax_15_s)
+        move_form.save().action_post()
+        for group_option in ("journal", "none"):
+            with self.subTest(group_option=group_option):
+                self._check_xlsx_with_taxes(group_option)
+
+    def _check_xlsx_with_taxes(self, group_option):
+        wiz = self.JournalLedgerReportWizard.create(
+            {
+                "date_from": self.fy_date_start,
+                "date_to": self.fy_date_end,
+                "company_id": self.company.id,
+                "journal_ids": [(6, 0, self.journal_sale.ids)],
+                "move_target": "all",
+                "group_option": group_option,
+            }
+        )
+        content, content_type = self.env["ir.actions.report"]._render_xlsx(
+            "account_financial_report.action_report_journal_ledger_xlsx",
+            wiz.ids,
+            wiz._prepare_report_data(),
+        )
+        self.assertTrue(content)
+        self.assertEqual(content_type, "xlsx")
+
     def test_03_test_taxes_in_invoice(self):
         move_form = Form(
             self.env["account.move"].with_context(

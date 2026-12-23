@@ -4,6 +4,7 @@
 import json
 from unittest.mock import patch
 
+from odoo.fields import Command
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import DEFAULT_SERVER_DATE_FORMAT, test_reports
 
@@ -87,6 +88,50 @@ class TestAgedPartnerBalance(TransactionCase):
             data=data,
         )
         self.assertTrue(result)
+
+    def test_report_xlsx(self):
+        receivable = self.env["account.account"].create(
+            {
+                "name": "Test receivable",
+                "code": "TESTREC",
+                "account_type": "asset_receivable",
+                "reconcile": True,
+            }
+        )
+        income = self.env["account.account"].create(
+            {"name": "Test income", "code": "TESTINC", "account_type": "income"}
+        )
+        journal = self.env["account.journal"].create(
+            {"name": "Test journal", "code": "TJAPB", "type": "general"}
+        )
+        partner = self.env["res.partner"].create({"name": "Test partner"})
+        self.env["account.move"].create(
+            {
+                "journal_id": journal.id,
+                "line_ids": [
+                    Command.create(
+                        {
+                            "account_id": receivable.id,
+                            "partner_id": partner.id,
+                            "debit": 100,
+                        }
+                    ),
+                    Command.create({"account_id": income.id, "credit": 100}),
+                ],
+            }
+        ).action_post()
+        for wizard in (self.wizard_with_line_details, self.wizard_without_line_details):
+            with self.subTest(details=wizard.show_move_line_details):
+                wizard.onchange_type_accounts_only()
+                data = wizard._prepare_report_data()
+                data["date_at"] = data["date_at"].strftime(DEFAULT_SERVER_DATE_FORMAT)
+                content, content_type = self.env["ir.actions.report"]._render_xlsx(
+                    "account_financial_report.action_report_aged_partner_balance_xlsx",
+                    wizard.ids,
+                    data,
+                )
+                self.assertTrue(content)
+                self.assertEqual(content_type, "xlsx")
 
     def test_report_with_aged_report_configuration(self):
         """Check that report is produced correctly."""
