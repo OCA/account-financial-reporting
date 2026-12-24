@@ -10,7 +10,11 @@ patch(ReportAction.prototype, {
         this.isAccountFinancialReport = this.props.report_name.startsWith(
             `${MODULE_NAME}.`
         );
-        useEnrichWithActionLinks(this.iframe);
+        useEnrichWithActionLinks(
+            this.iframe,
+            null,
+            () => this.isAccountFinancialReport
+        );
     },
 
     export() {

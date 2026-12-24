@@ -21,6 +21,10 @@ function enrich(component, targetElement, selector, isIFrame = false) {
         doc = contentDocument;
     }
 
+    if (!contentDocument) {
+        return;
+    }
+
     // If there are selector, we may have multiple blocks of code to enrich
     const targets = [];
     if (selector) {
@@ -54,18 +58,24 @@ function enrich(component, targetElement, selector, isIFrame = false) {
     }
 }
 
-export function useEnrichWithActionLinks(ref, selector = null) {
+export function useEnrichWithActionLinks(
+    ref,
+    selector = null,
+    shouldEnrich = () => true
+) {
     const comp = useComponent();
     useEffect(
         (element) => {
+            if (!element || !shouldEnrich()) {
+                return;
+            }
             // If we get an iframe, we need to wait until everything is loaded
             if (element.matches("iframe")) {
-                element.addEventListener("load", () =>
-                    enrich(comp, element, selector, true)
-                );
-            } else {
-                enrich(comp, element, selector);
+                const onLoad = () => enrich(comp, element, selector, true);
+                element.addEventListener("load", onLoad);
+                return () => element.removeEventListener("load", onLoad);
             }
+            enrich(comp, element, selector);
         },
         () => [ref.el]
     );
