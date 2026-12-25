@@ -199,7 +199,12 @@ class JournalLedgerXslx(models.AbstractModel):
 
     def _generate_no_group_content(self, workbook, report, res_data, report_data):
         self._generate_moves_content(
-            workbook, "Report", report, res_data, res_data["Moves"], report_data
+            workbook,
+            self.env._("Report"),
+            report,
+            res_data,
+            res_data["Moves"],
+            report_data,
         )
         self._generate_no_group_taxes_summary(workbook, report, res_data, report_data)
 
@@ -220,7 +225,7 @@ class JournalLedgerXslx(models.AbstractModel):
 
     def _generate_no_group_taxes_summary(self, workbook, report, res_data, report_data):
         self._generate_taxes_summary(
-            workbook, "Tax Report", res_data["tax_line_data"], report_data
+            workbook, self.env._("Tax Report"), res_data["tax_line_data"], report_data
         )
 
     def _generate_journal_taxes_summary(self, workbook, ledger, report_data):
@@ -230,7 +235,12 @@ class JournalLedgerXslx(models.AbstractModel):
             and journal.currency_id.name
             or journal.company_id.currency_id.name
         )
-        sheet_name = f"Tax - {journal.code} ({currency_name}) - {journal.name}"
+        sheet_name = self.env._(
+            "Tax - %(code)s (%(currency)s) - %(journal)s",
+            code=journal.code,
+            currency=currency_name,
+            journal=journal.name,
+        )
         self._generate_taxes_summary(
             workbook, sheet_name, ledger["tax_lines"], report_data
         )
