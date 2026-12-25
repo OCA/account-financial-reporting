@@ -33,6 +33,38 @@ class TestOpenItems(AccountTestInvoicingCommon):
             }
         )
 
+    def test_account_filter_is_optional(self):
+        self.assertFalse(
+            self.env["open.items.report.wizard"]._fields["account_ids"].required
+        )
+        self.assertFalse(
+            self.env["aged.partner.balance.report.wizard"]._fields["account_ids"].required
+        )
+
+        report = self.env["report.account_financial_report.abstract_report"]
+        domains = [
+            report._get_move_lines_domain_not_reconciled(
+                self.env.company.id, [], [], True, False
+            ),
+            report._get_new_move_lines_domain(
+                [1], [], self.env.company.id, [], True
+            ),
+        ]
+        for domain in domains:
+            self.assertNotIn(("account_id", "in", []), domain)
+            self.assertFalse(any(term[0] == "account_id" for term in domain))
+
+        filtered_domains = [
+            report._get_move_lines_domain_not_reconciled(
+                self.env.company.id, [42], [], True, False
+            ),
+            report._get_new_move_lines_domain(
+                [1], [42], self.env.company.id, [], True
+            ),
+        ]
+        for domain in filtered_domains:
+            self.assertIn(("account_id", "in", [42]), domain)
+
     def test_partner_filter(self):
         partner_1 = self.env.ref("base.res_partner_1")
         partner_2 = self.env.ref("base.res_partner_2")
