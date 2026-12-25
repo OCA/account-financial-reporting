@@ -37,9 +37,8 @@ class TestOpenItems(AccountTestInvoicingCommon):
         self.assertFalse(
             self.env["open.items.report.wizard"]._fields["account_ids"].required
         )
-        self.assertFalse(
-            self.env["aged.partner.balance.report.wizard"]._fields["account_ids"].required
-        )
+        aged_wizard = self.env["aged.partner.balance.report.wizard"]
+        self.assertFalse(aged_wizard._fields["account_ids"].required)
 
         report = self.env["report.account_financial_report.abstract_report"]
         domains = [
