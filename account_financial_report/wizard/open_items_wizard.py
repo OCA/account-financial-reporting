@@ -25,7 +25,6 @@ class OpenItemsReportWizard(models.TransientModel):
         comodel_name="account.account",
         string="Filter accounts",
         domain=[("reconcile", "=", True)],
-        required=True,
     )
     hide_account_at_0 = fields.Boolean(
         string="Hide account ending balance at 0",
