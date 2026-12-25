@@ -357,6 +357,7 @@ class ReportStatementCommon(models.AbstractModel):
         }
         """
         company_id = data["company_id"]
+        self.env["res.company"].browse(company_id).check_access("read")
         partner_ids = data["partner_ids"]
         date_start = data.get("date_start")
         if date_start and isinstance(date_start, str):

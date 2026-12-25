@@ -173,10 +173,11 @@ class OutstandingStatement(models.AbstractModel):
     def _get_report_values(self, docids, data=None):
         if not data:
             data = {}
+        wiz = self.env["outstanding.statement.wizard"].with_context(
+            active_ids=docids, model="res.partner"
+        )
+        wiz.check_access("create")
         if "company_id" not in data:
-            wiz = self.env["outstanding.statement.wizard"].with_context(
-                active_ids=docids, model="res.partner"
-            )
             data.update(wiz.create({})._prepare_statement())
         data["amount_field"] = "open_amount"
         return super()._get_report_values(docids, data)
