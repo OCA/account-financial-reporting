@@ -51,12 +51,13 @@ class TestAccountEbitdaReport(TransactionCase):
         )
         self.assertTrue(tag_ma, "EBITDA / M&A Owner Salary tag not loaded.")
 
-
     def test_04_ebitda_other_expense(self):
         """Include other expenses before applying interest adjustments."""
-        company = self.env["res.company"].create({
-            "name": "EBITDA Other Expense Test",
-        })
+        company = self.env["res.company"].create(
+            {
+                "name": "EBITDA Other Expense Test",
+            }
+        )
         env = self.env(
             context=dict(
                 self.env.context,
@@ -65,12 +66,14 @@ class TestAccountEbitdaReport(TransactionCase):
         )
 
         def create_account(code, name, account_type):
-            return env["account.account"].create({
-                "code": code,
-                "name": name,
-                "account_type": account_type,
-                "company_ids": [Command.set([company.id])],
-            })
+            return env["account.account"].create(
+                {
+                    "code": code,
+                    "name": name,
+                    "account_type": account_type,
+                    "company_ids": [Command.set([company.id])],
+                }
+            )
 
         revenue = create_account("QA01", "Revenue", "income")
         opex = create_account("QA02", "Operating expenses", "expense")
@@ -78,38 +81,44 @@ class TestAccountEbitdaReport(TransactionCase):
         interest = create_account("QA04", "Interest", "expense_other")
         clearing = create_account("QA05", "Clearing", "asset_current")
 
-        interest.tag_ids = [Command.link(
-            env.ref("account_ebitda_report.account_tag_ebitda_int_exp").id
-        )]
+        interest.tag_ids = [
+            Command.link(env.ref("account_ebitda_report.account_tag_ebitda_int_exp").id)
+        ]
 
-        journal = env["account.journal"].create({
-            "name": "EBITDA Test",
-            "code": "EBT",
-            "type": "general",
-            "company_id": company.id,
-        })
+        journal = env["account.journal"].create(
+            {
+                "name": "EBITDA Test",
+                "code": "EBT",
+                "type": "general",
+                "company_id": company.id,
+            }
+        )
 
         def move_line(account, debit=0, credit=0):
-            return Command.create({
-                "name": account.name,
-                "account_id": account.id,
-                "debit": debit,
-                "credit": credit,
-            })
+            return Command.create(
+                {
+                    "name": account.name,
+                    "account_id": account.id,
+                    "debit": debit,
+                    "credit": credit,
+                }
+            )
 
-        move = env["account.move"].create({
-            "move_type": "entry",
-            "journal_id": journal.id,
-            "company_id": company.id,
-            "date": "2026-12-15",
-            "line_ids": [
-                move_line(revenue, credit=192000),
-                move_line(opex, debit=12000),
-                move_line(da, debit=96000),
-                move_line(interest, debit=208000),
-                move_line(clearing, credit=124000),
-            ],
-        })
+        move = env["account.move"].create(
+            {
+                "move_type": "entry",
+                "journal_id": journal.id,
+                "company_id": company.id,
+                "date": "2026-12-15",
+                "line_ids": [
+                    move_line(revenue, credit=192000),
+                    move_line(opex, debit=12000),
+                    move_line(da, debit=96000),
+                    move_line(interest, debit=208000),
+                    move_line(clearing, credit=124000),
+                ],
+            }
+        )
         move.action_post()
 
         for xmlid in (
