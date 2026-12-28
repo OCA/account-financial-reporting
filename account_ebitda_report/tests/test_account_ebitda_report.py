@@ -1,6 +1,7 @@
 # Copyright 2026 Acysos S.L.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl-3.0).
 
+from odoo.fields import Command
 from odoo.tests.common import TransactionCase
 
 
@@ -49,3 +50,84 @@ class TestAccountEbitdaReport(TransactionCase):
             raise_if_not_found=False,
         )
         self.assertTrue(tag_ma, "EBITDA / M&A Owner Salary tag not loaded.")
+
+
+    def test_04_ebitda_other_expense(self):
+        """Include other expenses before applying interest adjustments."""
+        company = self.env["res.company"].create({
+            "name": "EBITDA Other Expense Test",
+        })
+        env = self.env(
+            context=dict(
+                self.env.context,
+                allowed_company_ids=[company.id],
+            )
+        )
+
+        def create_account(code, name, account_type):
+            return env["account.account"].create({
+                "code": code,
+                "name": name,
+                "account_type": account_type,
+                "company_ids": [Command.set([company.id])],
+            })
+
+        revenue = create_account("QA01", "Revenue", "income")
+        opex = create_account("QA02", "Operating expenses", "expense")
+        da = create_account("QA03", "Depreciation", "expense_depreciation")
+        interest = create_account("QA04", "Interest", "expense_other")
+        clearing = create_account("QA05", "Clearing", "asset_current")
+
+        interest.tag_ids = [Command.link(
+            env.ref("account_ebitda_report.account_tag_ebitda_int_exp").id
+        )]
+
+        journal = env["account.journal"].create({
+            "name": "EBITDA Test",
+            "code": "EBT",
+            "type": "general",
+            "company_id": company.id,
+        })
+
+        def move_line(account, debit=0, credit=0):
+            return Command.create({
+                "name": account.name,
+                "account_id": account.id,
+                "debit": debit,
+                "credit": credit,
+            })
+
+        move = env["account.move"].create({
+            "move_type": "entry",
+            "journal_id": journal.id,
+            "company_id": company.id,
+            "date": "2026-12-15",
+            "line_ids": [
+                move_line(revenue, credit=192000),
+                move_line(opex, debit=12000),
+                move_line(da, debit=96000),
+                move_line(interest, debit=208000),
+                move_line(clearing, credit=124000),
+            ],
+        })
+        move.action_post()
+
+        for xmlid in (
+            "mis_report_ebitda_bottom_up",
+            "mis_report_ebitda_top_down",
+            "mis_report_ebitda_pro",
+        ):
+            with self.subTest(report=xmlid):
+                report = env.ref(f"account_ebitda_report.{xmlid}")
+                result = report.evaluate(
+                    report._prepare_aep(company),
+                    date_from="2026-01-01",
+                    date_to="2026-12-31",
+                )
+                self.assertAlmostEqual(result["EBITDA"], 180000.0)
+                self.assertAlmostEqual(result["INT_EXP"], 208000.0)
+
+                if xmlid == "mis_report_ebitda_bottom_up":
+                    self.assertAlmostEqual(result["NET"], -124000.0)
+                else:
+                    self.assertAlmostEqual(result["OPEX"], 12000.0)
