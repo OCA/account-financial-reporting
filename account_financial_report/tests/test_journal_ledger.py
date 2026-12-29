@@ -6,6 +6,7 @@ from datetime import datetime
 
 from dateutil.relativedelta import relativedelta
 
+from odoo import Command
 from odoo.fields import Date
 from odoo.tests import Form, tagged
 
@@ -299,3 +300,85 @@ class TestJournalReport(AccountTestInvoicingCommon):
                 wiz._prepare_report_data(),
             )[0]
         self.assertIn(b"move name", html)
+
+    def test_journal_moves_stay_in_report_company(self):
+        branch, other_company = (
+            self.env["res.company"]
+            .sudo()
+            .create(
+                [
+                    {"name": "Ledger Branch", "parent_id": self.company.id},
+                    {"name": "Independent Ledger Company"},
+                ]
+            )
+        )
+        report = self.JournalLedgerReport.with_context(
+            allowed_company_ids=[self.company.id, branch.id, other_company.id]
+        )
+        other_journal = self.JournalObj.with_company(other_company).create(
+            {"name": "Independent Journal", "code": "INDEP", "type": "general"}
+        )
+        other_account = self.AccountObj.with_company(other_company).create(
+            {
+                "name": "Independent Account",
+                "code": "100001",
+                "account_type": "asset_current",
+            }
+        )
+        date = Date.today()
+        move = self._add_move(date, self.journal_sale, 0, 100, 100, 0)
+        branch_move = (
+            move.with_env(report.env)
+            .with_company(branch)
+            .copy(
+                {
+                    "company_id": branch.id,
+                    "date": date,
+                    "journal_id": self.journal_sale.id,
+                }
+            )
+        )
+        self.assertEqual(branch_move.company_id, branch)
+        other_move = self.MoveObj.with_company(other_company).create(
+            {
+                "journal_id": other_journal.id,
+                "date": date,
+                "line_ids": [
+                    Command.create({"account_id": other_account.id, "debit": 100}),
+                    Command.create({"account_id": other_account.id, "credit": 100}),
+                ],
+            }
+        )
+        self.assertEqual(other_move.company_id, other_company)
+
+        wizard = self.JournalLedgerReportWizard.with_env(report.env).create(
+            {
+                "date_from": date,
+                "date_to": date,
+                "company_id": self.company.id,
+                "journal_ids": [Command.set((self.journal_sale | other_journal).ids)],
+                "move_target": "all",
+                "group_option": "none",
+            }
+        )
+        values = report._get_report_values(wizard.ids, wizard._prepare_report_data())
+        self.assertCountEqual(
+            [entry["move_id"] for entry in values["Moves"]], (move | branch_move).ids
+        )
+
+        wizard.company_id = branch
+        wizard.onchange_company_id()
+        self.assertEqual(wizard.journal_ids, self.journal_sale)
+        wizard.group_option = "journal"
+        values = report._get_report_values(wizard.ids, wizard._prepare_report_data())
+        self.assertEqual(
+            [journal["id"] for journal in values["Journal_Ledgers"]],
+            self.journal_sale.ids,
+        )
+        self.assertEqual(
+            [
+                entry["move_id"]
+                for entry in values["Journal_Ledgers"][0]["report_moves"]
+            ],
+            branch_move.ids,
+        )

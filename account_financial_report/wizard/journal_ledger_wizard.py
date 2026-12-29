@@ -67,15 +67,9 @@ class JournalLedgerReportWizard(models.TransientModel):
         ):
             self.date_range_id = False
         if self.company_id and self.journal_ids:
-            self.journal_ids = self.journal_ids.filtered(
-                lambda p: p.company_id == self.company_id or not p.company_id
+            self.journal_ids = self.journal_ids.filtered_domain(
+                self.env["account.journal"]._check_company_domain(self.company_id)
             )
-        res = {"domain": {"journal_ids": []}}
-        if not self.company_id:
-            return res
-        else:
-            res["domain"]["journal_ids"] += [("company_id", "=", self.company_id.id)]
-        return res
 
     def _print_report(self, report_type):
         self.ensure_one()
@@ -99,10 +93,9 @@ class JournalLedgerReportWizard(models.TransientModel):
         journals = self.journal_ids
         if not journals:
             # Not selecting a journal means that we'll display all journals
-            journals = (
-                self.env["account.journal"]
-                .with_context(active_test=False)
-                .search([("company_id", "=", self.company_id.id)])
+            journal_model = self.env["account.journal"].with_context(active_test=False)
+            journals = journal_model.search(
+                journal_model._check_company_domain(self.company_id)
             )
         return {
             "wizard_id": self.id,

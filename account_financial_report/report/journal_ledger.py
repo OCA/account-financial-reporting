@@ -28,7 +28,7 @@ class JournalLedgerReport(models.AbstractModel):
     def _get_journal_ledgers_domain(self, wizard, journal_ids, company):
         domain = []
         if company:
-            domain += [("company_id", "=", company.id)]
+            domain += self.env["account.journal"]._check_company_domain(company)
         if journal_ids:
             domain += [("id", "in", journal_ids)]
         return domain
@@ -49,6 +49,7 @@ class JournalLedgerReport(models.AbstractModel):
 
     def _get_moves_domain(self, wizard, journal_ids):
         domain = [
+            ("company_id", "child_of", wizard.company_id.id),
             ("journal_id", "in", journal_ids),
             ("date", ">=", wizard.date_from),
             ("date", "<=", wizard.date_to),
