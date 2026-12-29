@@ -1752,6 +1752,8 @@ msgid "Payable Accounts Only"
 msgstr "Apenas Contas a Pagar"
 
 #. module: account_financial_report
+#. odoo-python
+#: code:addons/account_financial_report/report/aged_partner_balance_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_aged_partner_balance_account_ending_cumul
 msgid "Percents"
 msgstr "Percentuais"
@@ -1847,6 +1849,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_journal_ledger_journal_table_header
 msgid "Ref - Label"
 msgstr "Ref - R??tulo"
+
+#. module: account_financial_report
+#. odoo-python
+#: code:addons/account_financial_report/report/journal_ledger_xlsx.py:0
+msgid "Report"
+msgstr "Relat??rio"
 
 #. module: account_financial_report
 #: model:ir.model,name:account_financial_report.model_ir_actions_report
@@ -2025,6 +2033,7 @@ msgstr "Filtro de movimenta????es de destino"
 #. module: account_financial_report
 #. odoo-javascript
 #. odoo-python
+#: code:addons/account_financial_report/report/journal_ledger_xlsx.py:0
 #: code:addons/account_financial_report/report/vat_report_xlsx.py:0
 #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportController/vatReportController.esm.js:0
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_vat_report_base
@@ -2075,6 +2084,12 @@ msgstr "Grupos de Impostos"
 #: code:addons/account_financial_report/report/general_ledger_xlsx.py:0
 msgid "Tax Initial balance"
 msgstr "Saldo Inicial do imposto"
+
+#. module: account_financial_report
+#. odoo-python
+#: code:addons/account_financial_report/report/journal_ledger_xlsx.py:0
+msgid "Tax Report"
+msgstr ""
 
 #. module: account_financial_report
 #. odoo-javascript
@@ -2183,6 +2198,7 @@ msgstr "Para:"
 #. module: account_financial_report
 #. odoo-javascript
 #. odoo-python
+#: code:addons/account_financial_report/report/aged_partner_balance_xlsx.py:0
 #: code:addons/account_financial_report/report/trial_balance_xlsx.py:0
 #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportTrialBalance/accountReportTrialBalance.esm.js:0
 #: code:addons/account_financial_report/static/src/components/AccountReportView/AccountReportContent/AccountReportTrialBalance/accountReportTrialBalance.xml:0
@@ -2711,9 +2727,6 @@ msgstr "width: 8.11%;"
 
 #~ msgid "Percent Older"
 #~ msgstr "Percentual Anterior"
-
-#~ msgid "Report"
-#~ msgstr "Relat??rio"
 
 #~ msgid "Report Account"
 #~ msgstr "Relat??rio de Conta"
