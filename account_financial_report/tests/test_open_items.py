@@ -3,6 +3,9 @@
 # Copyright 2024 Tecnativa - Carolina Fernandez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
+from datetime import timedelta
+
+from odoo import Command
 from odoo.fields import Date
 from odoo.tests import tagged
 
@@ -69,3 +72,45 @@ class TestOpenItems(AccountTestInvoicingCommon):
         wizard.on_change_account_range()
         res = wizard._prepare_report_data()
         self.assertEqual(res["grouped_by"], wizard.grouped_by)
+
+    def test_reconciliation_after_cutoff_keeps_item_open(self):
+        today = Date.today()
+        credit_date = today + timedelta(days=2)
+        account = self.company_data["default_account_receivable"]
+        currency = self.company_data["currency"]
+        debit = self.create_line_for_reconciliation(
+            100, 100, currency, today - timedelta(days=1), account, self.partner_a
+        )
+        credit = self.create_line_for_reconciliation(
+            -100, -100, currency, credit_date, account, self.partner_a
+        )
+        (debit | credit).reconcile()
+        self.assertTrue(debit.reconciled)
+
+        for report_name in ("open_items", "aged_partner_balance"):
+            wizard_model = self.env[report_name.replace("_", ".") + ".report.wizard"]
+            report = self.env[f"report.account_financial_report.{report_name}"]
+            for cutoff, expected_residuals in (
+                (today, [100]),
+                (today + timedelta(days=1), [100]),
+                (credit_date, []),
+            ):
+                with self.subTest(report=report_name, cutoff=cutoff):
+                    wizard = wizard_model.create(
+                        {
+                            "date_at": cutoff,
+                            "account_ids": [Command.set(account.ids)],
+                            "partner_ids": [Command.set(self.partner_a.ids)],
+                        }
+                    )
+                    data = wizard._prepare_report_data()
+                    data["date_at"] = Date.to_string(wizard.date_at)
+                    values = report._get_report_values(wizard.ids, data)
+                    if report_name == "open_items":
+                        balances = values["total_amount"].values()
+                    else:
+                        balances = values["aged_partner_balance"]
+                    self.assertEqual(
+                        [balance["residual"] for balance in balances],
+                        expected_residuals,
+                    )
