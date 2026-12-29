@@ -420,6 +420,44 @@ class TrialBalanceReport(models.AbstractModel):
         for account_id in accounts_to_remove:
             del total_amount[account_id]
 
+    def _hide_accounts_without_moves(
+        self,
+        trial_balance,
+        trial_balance_grouped,
+        total_amount,
+        accounts_data,
+        company,
+    ):
+        """Hide the lines without debit or credit in the period.
+
+        It runs once all the totals are computed (account groups, analytic
+        accounts and grand total), so these still include the balances of the
+        hidden accounts and the amounts of the report keep adding up. The
+        partners of the accounts that are shown are all kept, for the same
+        reason.
+        """
+        rounding = company.currency_id.rounding
+
+        def has_moves(values):
+            return not float_is_zero(
+                values["debit"], precision_rounding=rounding
+            ) or not float_is_zero(values["credit"], precision_rounding=rounding)
+
+        for account_id in list(total_amount.keys()):
+            if not has_moves(total_amount[account_id]):
+                del total_amount[account_id]
+                accounts_data.pop(account_id, None)
+        trial_balance = [line for line in trial_balance if has_moves(line)]
+        if trial_balance_grouped:
+            trial_balance_grouped = [
+                item for item in trial_balance_grouped if has_moves(item)
+            ]
+            for item in trial_balance_grouped:
+                item["account_data"] = [
+                    line for line in item["account_data"] if has_moves(line)
+                ]
+        return trial_balance, trial_balance_grouped
+
     # flake8: noqa: C901
     @api.model
     def _get_data(
@@ -979,6 +1017,14 @@ class TrialBalanceReport(models.AbstractModel):
                     total_amount[account_id]["currency_name"] = accounts_data[
                         account_id
                     ]["currency_name"]
+        if data.get("hide_account_without_moves"):
+            trial_balance, trial_balance_grouped = self._hide_accounts_without_moves(
+                trial_balance,
+                trial_balance_grouped,
+                total_amount,
+                accounts_data,
+                company,
+            )
         res.update(
             {
                 "doc_ids": [wizard_id],

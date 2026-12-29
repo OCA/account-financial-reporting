@@ -5,6 +5,7 @@
 
 import re
 
+from odoo import Command
 from odoo.tests import tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -174,7 +175,12 @@ class TestTrialBalanceReport(AccountTestInvoicingCommon):
         move.action_post()
 
     def _get_report_lines(
-        self, with_partners=False, account_ids=False, show_hierarchy=False
+        self,
+        with_partners=False,
+        account_ids=False,
+        show_hierarchy=False,
+        hide_account_without_moves=False,
+        grouped_by=False,
     ):
         company = self.env.user.company_id
         trial_balance = self.env["trial.balance.report.wizard"].create(
@@ -183,11 +189,13 @@ class TestTrialBalanceReport(AccountTestInvoicingCommon):
                 "date_to": self.date_end,
                 "target_move": "posted",
                 "hide_account_at_0": True,
+                "hide_account_without_moves": hide_account_without_moves,
                 "show_hierarchy": show_hierarchy,
                 "company_id": company.id,
                 "account_ids": account_ids,
                 "fy_start_date": self.fy_date_start,
                 "show_partner_details": with_partners,
+                "grouped_by": grouped_by,
             }
         )
         data = trial_balance._prepare_report_data()
@@ -819,3 +827,191 @@ class TestTrialBalanceReport(AccountTestInvoicingCommon):
             self.env["account.group"].search(
                 [("account_ids", "child_of", self.account100.id)]
             )
+
+    def test_08_hide_account_without_moves(self):
+        # Initial balance in the receivable account, no moves in the period
+        self._add_move(
+            date=self.previous_fy_date_end,
+            receivable_debit=1000,
+            receivable_credit=0,
+            income_debit=0,
+            income_credit=1000,
+        )
+        # Moves in the period only in the income and unaffected earnings accounts
+        self._add_move(
+            date=self.date_start,
+            receivable_debit=0,
+            receivable_credit=0,
+            income_debit=500,
+            income_credit=0,
+            unaffected_debit=0,
+            unaffected_credit=500,
+        )
+        trial_balance = self._get_report_lines()["trial_balance"]
+        self.assertTrue(self.check_account_in_report(self.account100.id, trial_balance))
+        self.assertTrue(self.check_account_in_report(self.account200.id, trial_balance))
+
+        trial_balance = self._get_report_lines(hide_account_without_moves=True)[
+            "trial_balance"
+        ]
+        self.assertFalse(
+            self.check_account_in_report(self.account100.id, trial_balance)
+        )
+        self.assertTrue(self.check_account_in_report(self.account200.id, trial_balance))
+        self.assertTrue(
+            self.check_account_in_report(self.unaffected_account.id, trial_balance)
+        )
+
+        # Same behaviour with partner details (only receivable/payable accounts)
+        total_amount = self._get_report_lines(with_partners=True)["total_amount"]
+        self.assertTrue(
+            self.check_partner_in_report(
+                self.account100.id, self.partner.id, total_amount
+            )
+        )
+        total_amount = self._get_report_lines(
+            with_partners=True, hide_account_without_moves=True
+        )["total_amount"]
+        self.assertNotIn(self.account100.id, total_amount)
+
+    def _add_lines_move(self, date, lines):
+        """Post a move with the given (account, debit, credit, vals) lines."""
+        journal = self.env["account.journal"].search(
+            [("company_id", "=", self.env.user.company_id.id)], limit=1
+        )
+        move = self.env["account.move"].create(
+            {
+                "journal_id": journal.id,
+                "date": date,
+                "line_ids": [
+                    Command.create(
+                        dict(
+                            vals,
+                            account_id=account.id,
+                            debit=debit,
+                            credit=credit,
+                        )
+                    )
+                    for account, debit, credit, vals in lines
+                ],
+            }
+        )
+        move.action_post()
+        return move
+
+    def _create_accounts_without_moves_case(self, vals=None):
+        """Two accounts of Group 1: one with only an initial balance of 1000
+        and its counterpart, with an initial balance of -1000 and 500 in the
+        period. Hiding the first one must not change any total."""
+        vals = vals or {}
+        account_initial = self._create_account_account(
+            {"code": "150", "name": "Account 150", "account_type": "asset_current"}
+        )
+        account_period = self._create_account_account(
+            {"code": "160", "name": "Account 160", "account_type": "asset_current"}
+        )
+        self._add_lines_move(
+            self.previous_fy_date_end,
+            [
+                (account_initial, 1000, 0, vals),
+                (account_period, 0, 1000, vals),
+            ],
+        )
+        self._add_lines_move(
+            self.date_start,
+            [
+                (account_period, 500, 0, vals),
+                (self.account201, 0, 500, {}),
+            ],
+        )
+        return account_initial, account_period
+
+    def test_09_hide_account_without_moves_hierarchy(self):
+        account_initial, account_period = self._create_accounts_without_moves_case()
+        all_lines = self._get_report_lines(show_hierarchy=True)["trial_balance"]
+        hidden_lines = self._get_report_lines(
+            show_hierarchy=True, hide_account_without_moves=True
+        )["trial_balance"]
+        self.assertTrue(self.check_account_in_report(account_initial.id, all_lines))
+        self.assertFalse(self.check_account_in_report(account_initial.id, hidden_lines))
+        self.assertTrue(self.check_account_in_report(account_period.id, hidden_lines))
+        # The group still includes the balance of the hidden account
+        group1_lines = self._get_group_lines(self.group1.id, hidden_lines)
+        self.assertEqual(group1_lines, self._get_group_lines(self.group1.id, all_lines))
+        self.assertEqual(
+            group1_lines["final_balance"] - group1_lines["initial_balance"], 500
+        )
+        self.assertEqual(
+            self._get_account_lines(account_initial.id, all_lines)["initial_balance"],
+            1000,
+        )
+
+    def test_10_hide_account_without_moves_grouped_by(self):
+        plan = self.env["account.analytic.plan"].create({"name": "Plan"})
+        analytic_account = self.env["account.analytic.account"].create(
+            {"name": "Analytic", "plan_id": plan.id}
+        )
+        account_initial, account_period = self._create_accounts_without_moves_case(
+            {"analytic_distribution": {str(analytic_account.id): 100}}
+        )
+        all_res = self._get_report_lines(grouped_by="analytic_account")
+        hidden_res = self._get_report_lines(
+            grouped_by="analytic_account", hide_account_without_moves=True
+        )
+        # The totals still include the balance of the hidden account
+        for f_name in ("initial_balance", "debit", "credit", "ending_balance"):
+            self.assertEqual(
+                hidden_res["total_amount_grouped"][f_name],
+                all_res["total_amount_grouped"][f_name],
+            )
+        all_ids = {
+            line["id"]
+            for item in all_res["trial_balance_grouped"]
+            for line in item["account_data"]
+        }
+        hidden_ids = set()
+        for item in hidden_res["trial_balance_grouped"]:
+            hidden_ids |= {line["id"] for line in item["account_data"]}
+            all_item = next(
+                i for i in all_res["trial_balance_grouped"] if i["id"] == item["id"]
+            )
+            self.assertEqual(item["ending_balance"], all_item["ending_balance"])
+        self.assertIn(account_initial.id, all_ids)
+        self.assertNotIn(account_initial.id, hidden_ids)
+        self.assertIn(account_period.id, hidden_ids)
+
+    def test_11_hide_account_without_moves_keeps_partners(self):
+        partner_initial = self.env["res.partner"].create({"name": "Initial"})
+        partner_period = self.env["res.partner"].create({"name": "Period"})
+        self._add_lines_move(
+            self.previous_fy_date_end,
+            [
+                (self.account100, 200, 0, {"partner_id": partner_initial.id}),
+                (self.account201, 0, 200, {}),
+            ],
+        )
+        self._add_lines_move(
+            self.date_start,
+            [
+                (self.account100, 100, 0, {"partner_id": partner_period.id}),
+                (self.account201, 0, 100, {}),
+            ],
+        )
+        total_amount = self._get_report_lines(
+            with_partners=True, hide_account_without_moves=True
+        )["total_amount"]
+        # Both partners are shown, so they add up to the balance of the account
+        for partner in (partner_initial, partner_period):
+            self.assertTrue(
+                self.check_partner_in_report(
+                    self.account100.id, partner.id, total_amount
+                )
+            )
+        partners_total = sum(
+            values["ending_balance"]
+            for key, values in total_amount[self.account100.id].items()
+            if isinstance(key, int)
+        )
+        self.assertEqual(
+            partners_total, total_amount[self.account100.id]["ending_balance"]
+        )
