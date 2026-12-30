@@ -6,6 +6,7 @@ from datetime import date
 from freezegun import freeze_time
 
 from odoo import fields
+from odoo.exceptions import AccessError
 from odoo.tests import new_test_user
 from odoo.tests.common import TransactionCase
 
@@ -90,6 +91,20 @@ class TestActivityStatement(TransactionCase):
         self.assertIn(
             "bucket_labels", report, "There was an error while compiling the report."
         )
+
+    def test_activity_report_access(self):
+        """The report needs the same rights as its wizard."""
+        docids = self.partner1.ids
+        data = self.wiz.with_context(active_ids=docids).create({})._prepare_statement()
+        statement_model = self.statement_model
+        employee = new_test_user(self.env, login="employee", groups="base.group_user")
+        with self.assertRaises(AccessError):
+            statement_model.with_user(employee)._get_report_values(docids, data)
+        accountant = new_test_user(
+            self.env, login="accountant", groups="account.group_account_invoice"
+        )
+        report = statement_model.with_user(accountant)._get_report_values(docids, data)
+        self.assertIn("bucket_labels", report)
 
     def test_customer_activity_report_no_wizard(self):
         docids = [self.partner1.id, self.partner2.id]
