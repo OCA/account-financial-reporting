@@ -5,7 +5,8 @@
 
 import re
 
-from odoo.tests import tagged
+from odoo import Command
+from odoo.tests import Form, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -819,3 +820,370 @@ class TestTrialBalanceReport(AccountTestInvoicingCommon):
             self.env["account.group"].search(
                 [("account_ids", "child_of", self.account100.id)]
             )
+
+    def _post_move(self, date, lines_vals):
+        journal = self.env["account.journal"].search(
+            [("company_id", "=", self.env.user.company_id.id)], limit=1
+        )
+        move = self.env["account.move"].create(
+            {
+                "journal_id": journal.id,
+                "date": date,
+                "line_ids": [Command.create(vals) for vals in lines_vals],
+            }
+        )
+        move.action_post()
+        return move
+
+    def _get_wizard_report_values(self, wizard):
+        data = wizard._prepare_report_data()
+        return data, self.env[
+            "report.account_financial_report.trial_balance"
+        ]._get_report_values(wizard, data)
+
+    def test_08_partner_details_all_accounts(self):
+        """Partner details keep every account, ordered by code, and break down
+        only receivable and payable accounts, partners alphabetically."""
+        partner_b = self.env["res.partner"].create({"name": "Beta"})
+        partner_a = self.env["res.partner"].create({"name": "Álvaro"})
+        # Partners are shown and sorted by their name, not their display
+        # name ("Zeta Corp, Bob")
+        partner_c = self.env["res.partner"].create(
+            {
+                "name": "Bob",
+                "parent_id": self.env["res.partner"]
+                .create({"name": "Zeta Corp", "is_company": True})
+                .id,
+            }
+        )
+        self._post_move(
+            self.date_start,
+            [
+                {
+                    "account_id": self.account100.id,
+                    "partner_id": partner_b.id,
+                    "debit": 100,
+                },
+                {
+                    "account_id": self.account100.id,
+                    "partner_id": partner_a.id,
+                    "debit": 50,
+                },
+                {"account_id": self.account100.id, "debit": 25},
+                {
+                    "account_id": self.account100.id,
+                    "partner_id": partner_c.id,
+                    "debit": 10,
+                },
+                {
+                    "account_id": self.account200.id,
+                    "partner_id": partner_a.id,
+                    "credit": 185,
+                },
+            ],
+        )
+        with Form(self.env["trial.balance.report.wizard"]) as form:
+            form.date_from = self.date_start
+            form.date_to = self.date_end
+            form.show_partner_details = True
+            # The account filters are left as the user set them
+            self.assertFalse(form.receivable_accounts_only)
+            self.assertFalse(form.payable_accounts_only)
+            wizard = form.save()
+        data, res = self._get_wizard_report_values(wizard)
+        lines = res["trial_balance"]
+        account_lines = [line for line in lines if line["type"] == "account_type"]
+        codes = [line["code"] for line in account_lines]
+        self.assertEqual(codes, sorted(codes))
+        self.assertIn(self.account200.code, codes)
+        self.assertIn(self.unaffected_account.code, codes)
+        index = lines.index(
+            next(line for line in account_lines if line["id"] == self.account100.id)
+        )
+        partner_lines = lines[index + 1 : index + 5]
+        self.assertEqual(
+            [(line["type"], line["name"]) for line in partner_lines],
+            [
+                ("partner_type", "Álvaro"),
+                ("partner_type", "Beta"),
+                ("partner_type", "Bob"),
+                ("partner_type", "Missing Partner"),
+            ],
+        )
+        self.assertEqual(
+            [line["ending_balance"] for line in partner_lines], [50, 100, 10, 25]
+        )
+        index200 = lines.index(
+            next(line for line in account_lines if line["id"] == self.account200.id)
+        )
+        self.assertNotEqual(lines[index200 + 1]["type"], "partner_type")
+        self.assertEqual(res["total_line"]["debit"], 185)
+        self.assertEqual(res["total_line"]["credit"], 185)
+        html = self.env["ir.actions.report"]._render_qweb_html(
+            "account_financial_report.trial_balance", wizard.ids, data
+        )[0]
+        self.assertRegex(html.decode(), "(?s)Álvaro.*Beta.*Bob.*Missing Partner")
+        self.env["ir.actions.report"]._render_xlsx(
+            "a_f_r.report_trial_balance_xlsx", wizard.ids, data
+        )
+        # Hierarchy and foreign currency together with partner details
+        wizard.write({"show_hierarchy": True, "foreign_currency": True})
+        data, res = self._get_wizard_report_values(wizard)
+        lines = res["trial_balance"]
+        account100_line = next(
+            line
+            for line in lines
+            if line["type"] == "account_type" and line["id"] == self.account100.id
+        )
+        partner_line = lines[lines.index(account100_line) + 1]
+        self.assertEqual(partner_line["level"], account100_line["level"])
+        self.env["ir.actions.report"]._render_qweb_html(
+            "account_financial_report.trial_balance", wizard.ids, data
+        )
+        self.env["ir.actions.report"]._render_xlsx(
+            "a_f_r.report_trial_balance_xlsx", wizard.ids, data
+        )
+
+    def test_09_account_at_zero_with_partner_balances(self):
+        """An account at 0 stays when some of its partners are not."""
+        self._post_move(
+            self.date_start,
+            [
+                {
+                    "account_id": self.account100.id,
+                    "partner_id": self.partner.id,
+                    "debit": 30,
+                },
+                {"account_id": self.account100.id, "credit": 30},
+            ],
+        )
+        res = self._get_report_lines(with_partners=True)
+        total_amount = res["total_amount"]
+        self.assertIn(self.account100.id, total_amount)
+        self.assertEqual(total_amount[self.account100.id]["ending_balance"], 0)
+        self.assertEqual(
+            total_amount[self.account100.id][self.partner.id]["ending_balance"], 30
+        )
+        self.assertEqual(total_amount[self.account100.id][0]["ending_balance"], -30)
+
+    def test_13_partner_names(self):
+        """The names do not depend on the access of the user to the partners, and
+        a contact without name is not a missing partner."""
+        # Created by another user, as the creator gets access to the company
+        other_company = (
+            self.env["res.company"]
+            .with_user(self.env.ref("base.user_root"))
+            .create({"name": "Other company"})
+        )
+        address = self.env["res.partner"].create(
+            {"parent_id": self.partner.id, "type": "invoice"}
+        )
+        hidden = self.env["res.partner"].create({"name": "Hidden"})
+        self._post_move(
+            self.date_start,
+            [
+                {
+                    "account_id": self.account100.id,
+                    "partner_id": address.id,
+                    "debit": 10,
+                },
+                {
+                    "account_id": self.account100.id,
+                    "partner_id": hidden.id,
+                    "credit": 10,
+                },
+            ],
+        )
+        hidden.sudo().company_id = other_company
+        self.env.invalidate_all()
+        self.assertFalse(self.env["res.partner"].search([("id", "=", hidden.id)]))
+        res = self._get_report_lines(with_partners=True)
+        self.assertEqual(
+            {
+                line["name"]
+                for line in res["trial_balance"]
+                if line["type"] == "partner_type"
+            },
+            {address.display_name, "Hidden"},
+        )
+
+    def test_11_partner_details_without_partners(self):
+        """A receivable or payable account whose lines have no partner is
+        shown like any other account, without a "Missing Partner" row."""
+        payable = self.company_data["default_account_payable"]
+        self._post_move(
+            self.date_start,
+            [
+                {"account_id": payable.id, "credit": 40},
+                {"account_id": self.account200.id, "debit": 40},
+            ],
+        )
+        res = self._get_report_lines(with_partners=True)
+        self.assertFalse(
+            [key for key in res["total_amount"][payable.id] if isinstance(key, int)]
+        )
+        lines = res["trial_balance"]
+        payable_line = next(
+            line
+            for line in lines
+            if line["type"] == "account_type" and line["id"] == payable.id
+        )
+        self.assertFalse(payable_line["has_partners"])
+        self.assertEqual(payable_line["ending_balance"], -40)
+        next_line = lines[lines.index(payable_line) + 1]
+        self.assertNotEqual(next_line["type"], "partner_type")
+
+    def test_12_group_drill_down(self):
+        """The amounts of a group open the journal items they sum: the ones of
+        the profit and loss accounts start with the fiscal year."""
+        account202 = self._create_account_account(
+            {
+                "code": "202",
+                "name": "Account 202",
+                "account_type": "asset_current",
+            }
+        )
+        group9 = self.env["account.group"].create(
+            {
+                "name": "Unaffected",
+                "code_prefix_start": self.unaffected_account.code,
+                "code_prefix_end": self.unaffected_account.code,
+            }
+        )
+        for date, income, asset in (
+            (self.previous_fy_date_end, 1000, 50),
+            (self.fy_date_start, 200, 5),
+            ("2016-03-01", 30, 0),
+        ):
+            self._post_move(
+                date,
+                [
+                    {"account_id": self.account200.id, "credit": income},
+                    {"account_id": account202.id, "debit": asset},
+                    {
+                        "account_id": self.account100.id,
+                        "partner_id": self.partner.id,
+                        "debit": income - asset,
+                    },
+                ],
+            )
+        wizard = self.env["trial.balance.report.wizard"].create(
+            {
+                "date_from": "2016-02-01",
+                "date_to": self.date_end,
+                "show_hierarchy": True,
+            }
+        )
+        _data, res = self._get_wizard_report_values(wizard)
+        group = self._get_group_line(self.group2, res["trial_balance"])
+        self.assertEqual(group["initial_balance"], -145)
+        self.assertEqual(group["ending_balance"], -175)
+        # The result of the previous fiscal year is in the unaffected earnings
+        unaffected = next(
+            line
+            for line in res["trial_balance"]
+            if line["type"] == "account_type"
+            and line["id"] == self.unaffected_account.id
+        )
+        unaffected_group = self._get_group_line(group9, res["trial_balance"])
+        self.assertEqual(unaffected["initial_balance"], -1000)
+        self.assertEqual(unaffected_group["initial_balance"], -1000)
+        for line in (group, unaffected, unaffected_group):
+            domain = line["balance_domain"] + res["aml_domain_common"]
+            for amount, date_leaf in (
+                ("initial_balance", ("date", "<", "2016-02-01")),
+                ("ending_balance", ("date", "<=", self.date_end)),
+            ):
+                lines = self.env["account.move.line"].search(domain + [date_leaf])
+                self.assertEqual(sum(lines.mapped("balance")), line[amount])
+
+    def _get_group_line(self, group, trial_balance):
+        return next(
+            line
+            for line in trial_balance
+            if line["type"] == "group_type" and line["id"] == group.id
+        )
+
+    def test_10_grouped_by_analytic_account(self):
+        plan = self.env["account.analytic.plan"].create({"name": "Plan"})
+        analytic = self.env["account.analytic.account"].create(
+            {"name": "Shop", "plan_id": plan.id}
+        )
+        self._post_move(
+            self.date_start,
+            [
+                {
+                    "account_id": self.account200.id,
+                    "credit": 100,
+                    "analytic_distribution": {str(analytic.id): 100},
+                },
+                {
+                    "account_id": self.account100.id,
+                    "partner_id": self.partner.id,
+                    "debit": 100,
+                },
+            ],
+        )
+        wizard = self.env["trial.balance.report.wizard"].create(
+            {
+                "date_from": self.date_start,
+                "date_to": self.date_end,
+                "grouped_by": "analytic_account",
+            }
+        )
+        data, res = self._get_wizard_report_values(wizard)
+        groups = {group["name"]: group for group in res["trial_balance_grouped"]}
+        self.assertEqual(set(groups), {"Shop", "Without analytic account"})
+        self.assertEqual(
+            [(line["code"], line["credit"]) for line in groups["Shop"]["account_data"]],
+            [(self.account200.code, 100)],
+        )
+        self.assertIn(
+            self.account100.code,
+            [
+                line["code"]
+                for line in groups["Without analytic account"]["account_data"]
+            ],
+        )
+        self.env["ir.actions.report"]._render_xlsx(
+            "a_f_r.report_trial_balance_xlsx", wizard.ids, data
+        )
+
+    def test_14_account_at_zero_with_analytic_balances(self):
+        """An account at 0 stays in the analytic accounts where it is not."""
+        plan = self.env["account.analytic.plan"].create({"name": "Plan"})
+        analytic_a, analytic_b = self.env["account.analytic.account"].create(
+            [{"name": name, "plan_id": plan.id} for name in ("A", "B")]
+        )
+        self._post_move(
+            self.previous_fy_date_end,
+            [
+                {
+                    "account_id": self.account100.id,
+                    "partner_id": self.partner.id,
+                    amount: 10,
+                    "analytic_distribution": {str(analytic.id): 100},
+                }
+                for amount, analytic in (("debit", analytic_a), ("credit", analytic_b))
+            ],
+        )
+        wizard = self.env["trial.balance.report.wizard"].create(
+            {
+                "date_from": self.date_start,
+                "date_to": self.date_end,
+                "grouped_by": "analytic_account",
+                "hide_account_at_0": True,
+            }
+        )
+        _data, res = self._get_wizard_report_values(wizard)
+        self.assertEqual(
+            {
+                group["name"]: [
+                    (line["code"], line["initial_balance"])
+                    for line in group["account_data"]
+                ]
+                for group in res["trial_balance_grouped"]
+                if group["name"] in ("A", "B")
+            },
+            {"A": [(self.account100.code, 10)], "B": [(self.account100.code, -10)]},
+        )
