@@ -243,6 +243,10 @@ class TestJournalReport(AccountTestInvoicingCommon):
         self.check_report_journal_debit_credit_taxes(res_data, 0, 300, 0, 50)
 
     def test_03_test_taxes_in_invoice(self):
+        # account.tax.description is an Html field: the web editor wraps it
+        self.tax_15_p.description = (
+            '<div data-oe-version="1.1">Purchase tax 15% (IGIC)</div>'
+        )
         move_form = Form(
             self.env["account.move"].with_context(default_move_type="in_invoice")
         )
@@ -280,6 +284,25 @@ class TestJournalReport(AccountTestInvoicingCommon):
 
         self.check_report_journal_debit_credit(res_data, 250, 250)
         self.check_report_journal_debit_credit_taxes(res_data, 300, 0, 50, 0)
+        self.assertEqual(
+            wiz._get_ml_tax_description(
+                {"tax_line_id": self.tax_15_p.id},
+                res_data["tax_line_data"][self.tax_15_p.id],
+                False,
+            ),
+            "Purchase tax 15% (IGIC)",
+        )
+        # an emptied description is not empty HTML: fall back on the tax name
+        self.tax_15_p.description = "<p><br></p>"
+        res_data = self.JournalLedgerReport._get_report_values(wiz, data)
+        self.assertEqual(
+            wiz._get_ml_tax_description(
+                {"tax_line_id": self.tax_15_p.id},
+                res_data["tax_line_data"][self.tax_15_p.id],
+                False,
+            ),
+            self.tax_15_p.name,
+        )
 
     def test_04_render_html(self):
         self._add_move(Date.today(), self.journal_sale, 0, 100, 100, 0)
