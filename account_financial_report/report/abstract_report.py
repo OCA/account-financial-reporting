@@ -23,10 +23,11 @@ class AgedPartnerBalanceReport(models.AbstractModel):
         self, company_id, account_ids, partner_ids, only_posted_moves, date_from
     ):
         domain = [
-            ("account_id", "in", account_ids),
             ("company_id", "=", company_id),
             ("reconciled", "=", False),
         ]
+        if account_ids:
+            domain.insert(0, ("account_id", "in", account_ids))
         if partner_ids:
             domain += [("partner_id", "in", partner_ids)]
         if only_posted_moves:
@@ -42,10 +43,11 @@ class AgedPartnerBalanceReport(models.AbstractModel):
         self, new_ml_ids, account_ids, company_id, partner_ids, only_posted_moves
     ):
         domain = [
-            ("account_id", "in", account_ids),
             ("company_id", "=", company_id),
             ("id", "in", new_ml_ids),
         ]
+        if account_ids:
+            domain.insert(0, ("account_id", "in", account_ids))
         if partner_ids:
             domain += [("partner_id", "in", partner_ids)]
         if only_posted_moves:
