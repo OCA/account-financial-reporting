@@ -148,6 +148,24 @@ class TestCashFlow(TransactionCase):
             ignore_rows=["balance", "period_balance", "in_total"],
         )
 
+    def test_actuals_column(self):
+        """The template reads the cash flow lines: a column with the Actuals
+        source and the filter box of the widget use them too."""
+        self.assertEqual(self.report.widget_search_view_id.model, "mis.cash_flow")
+        period = self.env["mis.report.instance.period"].create(
+            {
+                "name": "Actuals",
+                "report_instance_id": self.report.id,
+                "source": "actuals",
+                "mode": "relative",
+                "type": "w",
+                "offset": 0,
+                "duration": 1,
+            }
+        )
+        self.assertEqual(period.source_aml_model_id.model, "mis.cash_flow")
+        self.check_matrix()
+
     def check_matrix(self, args=None, ignore_rows=None):
         if not args:
             args = []

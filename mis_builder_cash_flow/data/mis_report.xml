@@ -5,6 +5,7 @@
     <record id="mis_report_cash_flow" model="mis.report">
         <field name="name">Cash Flow</field>
         <field name="style_id" ref="mis_style_cash_flow" />
+        <field name="move_lines_source" ref="model_mis_cash_flow" />
     </record>
     <record id="mis_kpi_aliquidity" model="mis.report.kpi">
         <field name="report_id" ref="mis_report_cash_flow" />
