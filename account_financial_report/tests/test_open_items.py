@@ -45,9 +45,7 @@ class TestOpenItems(AccountTestInvoicingCommon):
             report._get_move_lines_domain_not_reconciled(
                 self.env.company.id, [], [], True, False
             ),
-            report._get_new_move_lines_domain(
-                [1], [], self.env.company.id, [], True
-            ),
+            report._get_new_move_lines_domain([1], [], self.env.company.id, [], True),
         ]
         for domain in domains:
             self.assertNotIn(("account_id", "in", []), domain)
@@ -57,9 +55,7 @@ class TestOpenItems(AccountTestInvoicingCommon):
             report._get_move_lines_domain_not_reconciled(
                 self.env.company.id, [42], [], True, False
             ),
-            report._get_new_move_lines_domain(
-                [1], [42], self.env.company.id, [], True
-            ),
+            report._get_new_move_lines_domain([1], [42], self.env.company.id, [], True),
         ]
         for domain in filtered_domains:
             self.assertIn(("account_id", "in", [42]), domain)
