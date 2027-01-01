@@ -16,7 +16,7 @@
         <field name="description">Net Profit</field>
         <field
             name="expression"
-        >-balp[('account_type', 'in', ('income', 'income_other', 'expense', 'expense_direct_cost', 'expense_depreciation'))]</field>
+        >-balp[('account_type', 'in', ('income', 'income_other', 'expense', 'expense_other', 'expense_direct_cost', 'expense_depreciation'))]</field>
         <field name="sequence">10</field>
     </record>
 
@@ -172,7 +172,7 @@
         <field name="description">Operating Expenses (excl. D&amp;A)</field>
         <field
             name="expression"
-        >balp[('account_type', '=', 'expense')] - TAXES - INT_EXP - EXC_EXP</field>
+        >balp[('account_type', 'in', ('expense', 'expense_other'))] - TAXES - INT_EXP - EXC_EXP</field>
         <field name="sequence">50</field>
     </record>
 
@@ -266,7 +266,7 @@
         <field name="description">Operating Expenses (excl. D&amp;A)</field>
         <field
             name="expression"
-        >balp[('account_type', '=', 'expense')] - TAXES - INT_EXP - EXC_EXP</field>
+        >balp[('account_type', 'in', ('expense', 'expense_other'))] - TAXES - INT_EXP - EXC_EXP</field>
         <field name="sequence">50</field>
     </record>
 
