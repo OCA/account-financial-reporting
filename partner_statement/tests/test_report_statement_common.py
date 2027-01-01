@@ -52,7 +52,7 @@ class TestReportStatementCommon(TransactionCase):
                 {
                     "currency_id": 1,
                     "amount": 20.0,
-                    "ids": [],
+                    "ids": [2, 1, 2],
                     "date": self.date_start,
                     "date_maturity": self.date_end,
                 }
@@ -87,13 +87,16 @@ class TestReportStatementCommon(TransactionCase):
         }
         reconciled_lines = [
             {
-                "id": 1,
+                "id": item_id,
                 "date": self.date_start,
-                "open_amount": 5.0,
-                "amount": 5.0,
+                "date_maturity": self.date_end,
+                "open_amount": amount,
+                "amount": amount,
                 "ids": [],
             }
+            for item_id, amount in [(1, -5.0), (3, -7.0), (2, -4.0), (1, -3.0)]
         ]
+        reconciled_lines[0]["date"] = self.date_start.replace(year=2024)
         balances_forward = {
             self.partner1.id: [{"currency_id": 1, "balance": 100.0}],
             self.partner2.id: [{"currency_id": 1, "balance": -50.0}],
@@ -189,3 +192,10 @@ class TestReportStatementCommon(TransactionCase):
                 res["data"],
                 "Partner2 should be excluded from the report data due to filters.",
             )
+            currency = res["data"][self.partner1.id]["currencies"][1]
+            self.assertEqual(currency["balance_forward"], 100.0)
+            self.assertEqual(currency["amount_due"], 5.0)
+            lines = currency["lines"]
+            self.assertEqual(lines[0]["open_amount"], 13.0)
+            self.assertTrue(lines[1]["outside-date-rank"])
+            self.assertEqual([line["amount"] for line in lines[1:]], [-5.0, -4.0, -3.0])

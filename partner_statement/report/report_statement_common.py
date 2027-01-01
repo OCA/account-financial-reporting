@@ -1,6 +1,7 @@
 # Copyright 2018 ForgeFlow, S.L. (https://www.forgeflow.com)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
+from collections import defaultdict
 from datetime import datetime, timedelta
 
 from odoo import api, fields, models
@@ -424,6 +425,9 @@ class ReportStatementCommon(models.AbstractModel):
             if is_activity
             else {}
         )
+        reconciled_by_id = defaultdict(list)
+        for position, entry in enumerate(reconciled_lines):
+            reconciled_by_id[entry["id"]].append((position, entry))
         balances_forward = self._get_account_initial_balance(
             company_id, partner_ids, date_start, account_type
         )
@@ -514,8 +518,14 @@ class ReportStatementCommon(models.AbstractModel):
                 line_currency["lines"].extend(
                     self._add_currency_line(line, currencies[line["currency_id"]])
                 )
-                for line2 in reconciled_lines:
-                    if line2["id"] in line["ids"]:
+                if reconciled_by_id:
+                    # A grouped line can match several journal items. Keep query order.
+                    matches = sorted(
+                        match
+                        for item_id in set(line["ids"])
+                        for match in reconciled_by_id.get(item_id, ())
+                    )
+                    for _, line2 in matches:
                         line2["reconciled_line"] = True
                         line2["applied_amount"] = line2["open_amount"]
                         if line2["date"] >= date_start and line2["date"] <= date_end:
